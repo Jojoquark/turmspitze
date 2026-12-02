@@ -2908,6 +2908,49 @@ input, textarea, select {
 .pt-banner small { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(40, 4, 2, 0.85); color: #ffe9b0; font: 700 14px Nunito, sans-serif; }
 .pt-risiko .sl-r-sprosse.ist, .pt-risiko .sl-r-sprosse.licht { background: linear-gradient(90deg, #e0281a, #ffcf3a); color: #2a0400; }
 
+/* Plaza Toro: Effekte */
+.pt-fx { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.pt-ring { position: absolute; border-radius: 50%; box-shadow: 0 0 0 4px #ffcf3a, 0 0 30px 8px rgba(255, 190, 40, 0.9); animation: ptRing 0.9s ease-out forwards; }
+@keyframes ptRing { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
+.pt-saeule { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 12px;
+  background: linear-gradient(0deg, rgba(255, 60, 20, 0.85), rgba(255, 200, 60, 0.55) 60%, rgba(255, 240, 160, 0.2));
+  box-shadow: 0 0 40px 10px rgba(255, 90, 30, 0.8); transform-origin: 50% 50%; animation: ptSaeule 1.1s ease-out forwards; }
+.pt-saeule img { width: 80%; filter: drop-shadow(0 0 14px #fff2a0); animation: ptSaeuleBild 1.1s ease-out forwards; }
+@keyframes ptSaeule { 0% { transform: scaleY(0.33); opacity: 0.2; } 30% { transform: scaleY(1.05); opacity: 1; } 70% { opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes ptSaeuleBild { 0% { transform: scale(0.6); } 35% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.pt-gleiten { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255, 70, 30, 0.35); box-shadow: 0 0 24px rgba(255, 90, 30, 0.7); animation: ptGleiten 0.5s cubic-bezier(.5, 0, .2, 1) forwards; }
+.pt-gleiten img { width: 80%; }
+@keyframes ptGleiten { 0% { transform: translateX(0); } 100% { transform: translateX(var(--dx)); } }
+.pt-buehne.spannung { animation: ptSpannung 0.6s ease-in-out infinite; }
+@keyframes ptSpannung { 50% { box-shadow: 0 0 0 4px #7a0a06, 0 0 0 7px #ffcf3a, 0 0 50px 10px rgba(255, 200, 60, 0.75), inset 0 0 40px rgba(0, 0, 0, 0.7); } }
+.pt-rosen { position: absolute; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.pt-rosen i { position: absolute; top: -30px; border-radius: 60% 0 60% 0; background: radial-gradient(circle at 30% 30%, #ff6a7a, #c0101e 60%, #6a0010); animation-name: ptBlatt; animation-timing-function: linear; animation-fill-mode: forwards; opacity: 0.95; }
+@keyframes ptBlatt { 0% { transform: translate(0, 0) rotate(0); } 100% { transform: translate(40px, 110vh) rotate(var(--r)); } }
+.pt-ole { position: absolute; left: 50%; top: 16%; transform: translate(-50%, -50%); font: 400 clamp(54px, 14vmin, 130px) "Lilita One", sans-serif; color: #ffd84a;
+  text-shadow: 0 5px 0 #6a0604, 0 0 40px rgba(255, 120, 40, 0.9); -webkit-text-stroke: 3px #6a0604; paint-order: stroke fill; animation: ptOle 2.4s ease-out forwards; }
+@keyframes ptOle { 0% { transform: translate(-50%, -50%) scale(0.2) rotate(-12deg); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.15) rotate(3deg); opacity: 1; } 30% { transform: translate(-50%, -50%) scale(1) rotate(0); } 80% { opacity: 1; } 100% { transform: translate(-50%, -60%) scale(1.05); opacity: 0; } }
+.pt-einzug { position: absolute; inset: 0; z-index: 25; pointer-events: none; overflow: hidden; }
+.pt-capa { position: absolute; top: 8%; bottom: 8%; width: 70%; left: -75%; border-radius: 40% 60% 50% 50%;
+  background: linear-gradient(100deg, #6a0604, #e0281a 35%, #ff5a3a 50%, #b01810 70%, #5a0402); box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  animation: ptCapa 1.1s cubic-bezier(.6, 0, .3, 1) forwards; }
+@keyframes ptCapa { 0% { left: -75%; transform: skewX(-18deg) scaleY(0.9); } 55% { left: 15%; transform: skewX(10deg) scaleY(1.05); } 100% { left: 110%; transform: skewX(-6deg) scaleY(0.95); } }
+.pt-renner { position: absolute; top: 50%; right: -260px; width: 220px; transform: translateY(-50%); filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7)); animation: ptRenner 1.4s cubic-bezier(.4, 0, .9, .6) 0.5s forwards; }
+@keyframes ptRenner { 0% { right: -260px; transform: translateY(-50%) rotate(0); } 50% { transform: translateY(-58%) rotate(-4deg) scale(1.1); } 100% { right: 110%; transform: translateY(-50%) rotate(3deg) scale(1.25); } }
+.pt-staub { position: absolute; left: 0; right: 0; bottom: 18%; height: 30%; background: radial-gradient(ellipse at 50% 100%, rgba(232, 184, 112, 0.75), transparent 70%); opacity: 0; animation: ptStaub 1.6s ease-out 0.7s forwards; }
+@keyframes ptStaub { 0% { opacity: 0; transform: scaleX(0.3); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.4); } }
+.pt-tafel { pointer-events: auto; text-align: center; padding: 18px 26px; border-radius: 22px; background: radial-gradient(circle at 50% 20%, #e0281a, #5a0604); border: 4px solid #f0c040;
+  box-shadow: 0 0 0 4px #5a0604, 0 0 70px rgba(255, 120, 40, 0.75); animation: seBanner 3.2s ease-out forwards; min-width: min(320px, 90%); }
+.pt-tafel img { width: 84px; height: 84px; margin-top: -60px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6)); }
+.pt-t-titel { font: 400 22px "Lilita One", sans-serif; color: #ffe9b0; letter-spacing: 0.08em; }
+.pt-t-summe { font: 400 clamp(38px, 10vmin, 68px) "Lilita One", sans-serif; color: #ffd84a; text-shadow: 0 4px 0 #3a0200, 0 0 30px rgba(255, 200, 60, 0.8); }
+.pt-t-unter { font: 700 14px Nunito, sans-serif; color: #ffd9c0; }
+.ds-plazatoro.pt-frei { background:
+    radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 220, 140, 0.25), transparent 70%),
+    repeating-conic-gradient(from 0deg at 50% 120%, rgba(255, 210, 120, 0.07) 0deg 6deg, transparent 6deg 12deg),
+    radial-gradient(ellipse 90% 45% at 50% 105%, #e8b870 0%, #b8743a 40%, transparent 72%),
+    radial-gradient(ellipse at 50% 0%, #8a1810 0%, #4a0604 50%, #160201 100%); }
+@media (prefers-reduced-motion: reduce) { .pt-rosen i, .pt-capa, .pt-renner, .pt-staub, .pt-ole { animation-duration: 0.01s !important; } }
+
 /* ---------------------------------------------------------------- ANGELGLÜCK: See, Holzsteg, Unterwasserwelt, Angel-Slot */
 .ds-angelglueck {
   font-family: Fredoka, Nunito, sans-serif;
@@ -5012,10 +5055,12 @@ const TOENE = ['KNOPF', 'DREH', 'STOPP', 'SONNE', 'TEUFEL', 'SPITZE', 'JACKPOT',
   'GEWINN_KLEIN', 'GEWINN_MITTEL', 'GEWINN_GROSS', 'VERLUST',
   'CHIP', 'CHIPS', 'KARTE_GEBEN', 'KARTE_DREHEN', 'MISCHEN', 'KUGEL_KLACK', 'KUGEL_FACH', 'KUGEL_ROLL', 'BLACKJACK',
   'WALZE_LAUF', 'WALZE_STOPP', 'BUCH', 'SPANNUNG', 'ZAEHL', 'FREISPIELE', 'EXPANDIEREN', 'SEITE', 'LINIE',
-  'TORO_GITARRE', 'TORO_KASTAGNETTEN', 'TORO_STIER', 'TORO_PLAZA', 'TORO_FANFARE', 'TORO_OLE', 'TORO_LAUF', 'TORO_GEWINN'];
+  'TORO_GITARRE', 'TORO_KASTAGNETTEN', 'TORO_STIER', 'TORO_PLAZA', 'TORO_FANFARE', 'TORO_OLE', 'TORO_LAUF', 'TORO_GEWINN',
+  'TORO_DREH', 'TORO_STOPP', 'TORO_SPANNUNG', 'TORO_GEWINN_MITTEL', 'TORO_GEWINN_GROSS', 'TORO_MUSIK', 'TORO_CAPA', 'TORO_ROSEN', 'TORO_ANGRIFF'];
 
 // Hall-Anteil je Ton (0 = trocken)
 const HALL = {
+  TORO_DREH: 0.08, TORO_STOPP: 0.08, TORO_MUSIK: 0.12, TORO_SPANNUNG: 0.15,
   KNOPF: 0.05, CHIP: 0.04, CHIPS: 0.06, KARTE_GEBEN: 0.06, KARTE_DREHEN: 0.05, KUGEL_KLACK: 0.12, KUGEL_FACH: 0.1,
   KUGEL_ROLL: 0.15, MISCHEN: 0.05, STOPP: 0.12, DREH: 0.12, HERZ: 0.05, FEHLER: 0.1, KARTE: 0.08,
   WALZE_LAUF: 0.05, WALZE_STOPP: 0.06, ZAEHL: 0.03, SEITE: 0.06, SPANNUNG: 0.25, BUCH: 0.3, FREISPIELE: 0.3, EXPANDIEREN: 0.3
@@ -5023,7 +5068,7 @@ const HALL = {
 // Grundpegel je Ton: Verlust- und Warnklaenge bewusst leiser als Gewinne, haeufige Klaenge dezent
 const PEGEL = { TORO_KASTAGNETTEN: 0.8, TORO_LAUF: 0.9, TEUFEL: 0.47, VERLUST: 0.5, RISIKO_VERLOREN: 0.5, HERZ: 0.58, STOPP: 0.65, FEHLER: 0.72, WALZE_STOPP: 0.6, EXPANDIEREN: 1.7 };
 // Anzahl gleichzeitiger Wiedergaben je Ton
-const POOL = { MUENZE: 5, STOPP: 3, KNOPF: 3, CHIP: 5, CHIPS: 3, KARTE_GEBEN: 4, KUGEL_KLACK: 4, KUGEL_FACH: 4, WALZE_STOPP: 5, ZAEHL: 3,
+const POOL = { TORO_STOPP: 5, MUENZE: 5, STOPP: 3, KNOPF: 3, CHIP: 5, CHIPS: 3, KARTE_GEBEN: 4, KUGEL_KLACK: 4, KUGEL_FACH: 4, WALZE_STOPP: 5, ZAEHL: 3,
   SEITE: 3, BUCH: 3, LINIE: 2, TORO_KASTAGNETTEN: 3, TORO_STIER: 3, TORO_PLAZA: 3 };
 
 function midi(n) {
@@ -5776,6 +5821,150 @@ class Klang {
         return b;
       }
       // ---------------------------------------------------------------- Plaza Toro (eigene Klaenge)
+      case 'TORO_DREH': {
+        // Walzen laufen: Flamenco-Rhythmus 3-3-2 (Gitarre E/F/E) mit Kastagnetten-Achteln, nahtlos (1,6 s)
+        const n = Math.floor(rate * 1.6), x = Math.floor(rate * 0.15);
+        const roh = new Float32Array(n + x);
+        R(roh, rate, 0, (n + x) / rate, 0.06, 420, 420, 1.1, 0.0001, 0, 200);
+        for (let k = 0; k < 9; k++) {
+          R(roh, rate, k * 0.2, 0.04, k % 2 ? 0.07 : 0.11, 3300, 2700, 4, 0.0004, 95, 210 + k);
+        }
+        const E = [40, 47, 52, 56, 59, 64], F = [41, 48, 53, 57, 60, 65];
+        Klang.schlag(roh, rate, 0, E, 0.07, 0.55, 0.01, false, 220);
+        Klang.schlag(roh, rate, 0.6, F, 0.07, 0.55, 0.01, true, 230);
+        Klang.schlag(roh, rate, 1.2, E, 0.06, 0.4, 0.01, false, 240);
+        Klang.schlag(roh, rate, 1.6, E, 0.07, 0.15, 0.01, false, 220);
+        b = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          b[i] = roh[i];
+        }
+        for (let i = 0; i < x; i++) {
+          const a = i / x;
+          b[i] = roh[i] * a + roh[n + i] * (1 - a);
+        }
+        return b;
+      }
+      case 'TORO_STOPP': {
+        // Walze stoppt: Cajón-Schlag (Bass und Holz)
+        b = Klang.puffer(0.3, rate);
+        S(b, rate, 0, 0.25, 140, 0.45, SINUS, 0.002, 16, { glide: 72 });
+        R(b, rate, 0, 0.06, 0.25, 1100, 700, 1.2, 0.0005, 55, 250);
+        R(b, rate, 0.005, 0.03, 0.08, 4200, 3500, 3, 0.0003, 120, 251);
+        return b;
+      }
+      case 'TORO_SPANNUNG': {
+        // Spannung (2 Plazas liegen): Gitarren-Tremolo H-C und Herzschlag, nahtlos (1,2 s)
+        const n = Math.floor(rate * 1.2), x = Math.floor(rate * 0.1);
+        const roh = new Float32Array(n + x);
+        for (let k = 0; k < 17; k++) {
+          const t = k * 0.075;
+          Klang.zupf(roh, rate, t, midi(k < 8 ? 71 : 72), 0.09, 0.2, 0.7, 260 + k);
+        }
+        [0, 0.22, 0.6, 0.82, 1.2].forEach(function (t, i) {
+          S(roh, rate, t, 0.18, i % 2 ? 60 : 72, i % 2 ? 0.35 : 0.5, SINUS, 0.003, 18, { glide: 42 });
+        });
+        S(roh, rate, 0, (n + x) / rate, midi(40), 0.05, WARM, 0.05, 0.01, { lp: 400 });
+        b = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          b[i] = roh[i];
+        }
+        for (let i = 0; i < x; i++) {
+          const a = i / x;
+          b[i] = roh[i] * a + roh[n + i] * (1 - a);
+        }
+        return b;
+      }
+      case 'TORO_GEWINN_MITTEL': {
+        // mittlerer Gewinn: Rasgueado E-F-E, Kastagnetten-Wirbel, kurzes „Olé“
+        b = Klang.puffer(1.8, rate);
+        const E = [40, 47, 52, 56, 59, 64], F = [41, 48, 53, 57, 60, 65];
+        Klang.schlag(b, rate, 0, E, 0.14, 0.5, 0.012, false, 270);
+        Klang.schlag(b, rate, 0.22, F, 0.12, 0.5, 0.012, true, 280);
+        Klang.schlag(b, rate, 0.44, E, 0.15, 1.2, 0.014, false, 290);
+        for (let k = 0; k < 8; k++) {
+          R(b, rate, 0.44 + k * 0.035, 0.04, 0.2, 3300, 2700, 4, 0.0004, 95, 300 + k);
+        }
+        Klang.silbe(b, rate, 0.75, 0.18, 210, 0.3);
+        Klang.silbe(b, rate, 0.95, 0.5, 260, 0.34);
+        return b;
+      }
+      case 'TORO_GEWINN_GROSS': {
+        // großer Gewinn: Trompetenfanfare, jubelnde Arena, „Olé!“ und Gitarre
+        b = Klang.puffer(3.2, rate);
+        const lp = { lp: 3600, vib: 6, vibTiefe: 0.005 };
+        const mel = [[64, 0, 0.12], [69, 0.14, 0.12], [71, 0.28, 0.12], [72, 0.42, 0.4], [71, 0.86, 0.12], [72, 1.0, 0.12], [76, 1.14, 1.2]];
+        for (let i = 0; i < mel.length; i++) {
+          S(b, rate, mel[i][1], mel[i][2] + 0.05, midi(mel[i][0]), 0.12, BLECH, 0.015, i === mel.length - 1 ? 1.2 : 3, lp);
+          S(b, rate, mel[i][1], mel[i][2] + 0.05, midi(mel[i][0] - 3), 0.07, BLECH, 0.015, i === mel.length - 1 ? 1.2 : 3, lp);
+        }
+        S(b, rate, 1.14, 0.5, 70, 0.4, SINUS, 0.003, 7, { glide: 45 });
+        R(b, rate, 0.9, 2.2, 0.12, 500, 1000, 0.7, 0.3, 1.2, 320);
+        R(b, rate, 0.9, 2.2, 0.07, 1300, 1700, 0.9, 0.3, 1.3, 321);
+        [0, 0.012, 0.024].forEach(function (d, i) {
+          Klang.silbe(b, rate, 1.3 + d, 0.22, 200 + i * 25, 0.3);
+          Klang.silbe(b, rate, 1.55 + d, 0.7, 250 + i * 28, 0.34);
+        });
+        Klang.schlag(b, rate, 1.14, [40, 47, 52, 56, 59, 64], 0.12, 1.8, 0.012, false, 330);
+        return b;
+      }
+      case 'TORO_MUSIK': {
+        // Freispiel-Musik: Paso doble (Bass-Schritt, Gitarre auf den Off-Beats, Trompete), nahtlos (3,2 s)
+        const n = Math.floor(rate * 3.2), x = Math.floor(rate * 0.2);
+        const roh = new Float32Array(n + x);
+        const bass = [40, 35, 40, 35, 41, 36, 40, 35];
+        for (let k = 0; k < 9; k++) {
+          const t = k * 0.4;
+          S(roh, rate, t, 0.3, midi(bass[k % 8]), 0.16, WARM, 0.01, 6, { lp: 600 });
+          Klang.schlag(roh, rate, t + 0.2, k >= 4 && k < 6 ? [41, 48, 53, 57, 60] : [40, 47, 52, 56, 59], 0.05, 0.25, 0.006, k % 2 === 1, 340 + (k % 8));
+          R(roh, rate, t + 0.1, 0.04, 0.05, 3300, 2700, 4, 0.0004, 95, 360 + k);
+          R(roh, rate, t + 0.3, 0.04, 0.04, 3300, 2700, 4, 0.0004, 95, 370 + k);
+        }
+        const lp = { lp: 3000, vib: 5.5, vibTiefe: 0.004 };
+        [[64, 0, 0.36], [69, 0.4, 0.36], [68, 0.8, 0.18], [69, 1.0, 0.18], [71, 1.2, 0.36], [72, 1.6, 0.36], [71, 2.0, 0.18], [69, 2.2, 0.18], [68, 2.4, 0.7]].forEach(function (m) {
+          S(roh, rate, m[1], m[2], midi(m[0]), 0.055, BLECH, 0.02, 2.5, lp);
+        });
+        b = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          b[i] = roh[i];
+        }
+        for (let i = 0; i < x; i++) {
+          const a = i / x;
+          b[i] = roh[i] * a + roh[n + i] * (1 - a);
+        }
+        return b;
+      }
+      case 'TORO_CAPA': {
+        // rote Capa fegt durchs Bild: Stoff-Rauschen von tief nach hoch
+        b = Klang.puffer(0.7, rate);
+        R(b, rate, 0, 0.65, 0.3, 300, 2800, 0.8, 0.15, 3, 380);
+        R(b, rate, 0, 0.65, 0.12, 900, 5000, 1.5, 0.2, 4, 381);
+        return b;
+      }
+      case 'TORO_ANGRIFF': {
+        // Stier stürmt los: Schnauben, Hufe galoppieren, tiefer Stoß
+        b = Klang.puffer(1.3, rate);
+        R(b, rate, 0, 0.3, 0.2, 280, 160, 0.8, 0.02, 7, 390);
+        for (let k = 0; k < 8; k++) {
+          const t = 0.25 + k * 0.09;
+          S(b, rate, t, 0.1, 120 - (k % 2) * 15, 0.32, SINUS, 0.002, 30, { glide: 70 });
+          R(b, rate, t, 0.04, 0.12, 900, 500, 1, 0.001, 70, 400 + k);
+        }
+        S(b, rate, 0.98, 0.3, 90, 0.5, SINUS, 0.003, 8, { glide: 40 });
+        R(b, rate, 0.98, 0.25, 0.2, 600, 200, 0.7, 0.002, 10, 410);
+        return b;
+      }
+      case 'TORO_ROSEN': {
+        // Rosenregen: gezupftes Glissando aufwärts und funkelnde Glocken
+        b = Klang.puffer(1.6, rate);
+        const n = [52, 56, 59, 64, 68, 71, 76, 80, 83, 88];
+        for (let i = 0; i < n.length; i++) {
+          Klang.zupf(b, rate, i * 0.05, midi(n[i]), 0.14, 1.0, 0.75, 420 + i);
+        }
+        for (let i = 0; i < 5; i++) {
+          S(b, rate, 0.5 + i * 0.09, 0.8, midi(88 + (i % 3) * 3), 0.035, GLOCKE, 0.002, 4);
+        }
+        return b;
+      }
       case 'TORO_GITARRE': {
         // Flamenco-Kadenz in E phrygisch: Am - G - F - E (Rasgueado)
         b = Klang.puffer(2.4, rate);
@@ -46797,7 +46986,8 @@ if (typeof module !== 'undefined' && module.exports) {
 const SzenePlazatoro = (function () {
   const SPIEL = 'plazatoro';
   const TL = ToroLogik;
-  const T = { el: null, buehne: null, leiste: null, offen: 0, laeuft: false, autoUhr: 0, frei: null, einsatzRunde: 0, stoppKlang: 0 };
+  const T = { el: null, buehne: null, leiste: null, offen: 0, laeuft: false, autoUhr: 0, frei: null, einsatzRunde: 0, stoppKlang: 0,
+    laufTon: null, spannTon: null, musik: null, plazas: 0, spannung: false };
 
   // ---------------------------------------------------------------- Symbole (selbst gezeichnet)
   const V = SlotMal.verlauf, RA = SlotMal.radial, KO = SlotMal.kontur;
@@ -47256,6 +47446,169 @@ const SzenePlazatoro = (function () {
     });
     T.buehne.dirty = true;
   }
+  // ---------------------------------------------------------------- Effekte (Klang-Schleifen und Animationen)
+  function laufAn() {
+    laufAus();
+    T.laufTon = klang.schleife('TORO_DREH');
+    T.laufTon.setze(T.frei ? 0.35 : 0.6);
+  }
+  function laufAus() {
+    if (T.laufTon) {
+      T.laufTon.stop();
+      T.laufTon = null;
+    }
+    if (T.spannTon) {
+      T.spannTon.stop();
+      T.spannTon = null;
+    }
+    T.spannung = false;
+    const b = qs(T.el, '.pt-buehne');
+    if (b) {
+      b.classList.remove('spannung');
+    }
+  }
+  function musikAn() {
+    musikAus();
+    T.musik = klang.schleife('TORO_MUSIK');
+    T.musik.setze(0.55);
+  }
+  function musikAus() {
+    if (T.musik) {
+      T.musik.stop();
+      T.musik = null;
+    }
+  }
+  /** Lage einer Zelle (oder Walze) relativ zur Effekt-Ebene über den Walzen, in CSS-Pixeln. */
+  function zelleLage(w, r, reihen) {
+    const f = T.buehne.felder[0];
+    const R = f.rect;
+    if (!R) {
+      return null;
+    }
+    const cv = qs(T.el, '.sl-cv'), bu = qs(T.el, '.pt-buehne');
+    const rc = cv.getBoundingClientRect(), rb = bu.getBoundingClientRect();
+    const ox = rc.left - rb.left - bu.clientLeft, oy = rc.top - rb.top - bu.clientTop;
+    return { x: ox + R.x + w * R.z, y: oy + R.y + r * R.z, w: R.z, h: R.z * (reihen || 1) };
+  }
+  function fxElement(klasse, lage, dauer, html) {
+    const ebene = qs(T.el, '.pt-fx');
+    if (!ebene || !lage) {
+      return null;
+    }
+    const d = document.createElement('div');
+    d.className = klasse;
+    d.style.left = lage.x + 'px';
+    d.style.top = lage.y + 'px';
+    d.style.width = lage.w + 'px';
+    d.style.height = lage.h + 'px';
+    if (html) {
+      d.innerHTML = html;
+    }
+    ebene.appendChild(d);
+    setTimeout(function () {
+      d.remove();
+    }, dauer);
+    return d;
+  }
+  /** Plaza landet: goldener Ring breitet sich aus. */
+  function plazaRing(w, r) {
+    fxElement('pt-ring', zelleLage(w, r), 900);
+  }
+  /** Neuer Stier: lodernde Säule wächst aus seinem Feld über die ganze Walze. */
+  function stierSaeule(w) {
+    const d = fxElement('pt-saeule', zelleLage(w, 0, 3), 1100, '<img alt="" src="' + speicher.url(TL.WILD, 90) + '">');
+    if (d) {
+      d.style.setProperty('--x', '0');
+    }
+  }
+  /** Laufender Stier: gleitet sichtbar eine Walze nach links. */
+  function stierGleiten(von) {
+    const a = zelleLage(von, 0, 3), z = zelleLage(von - 1, 0, 3);
+    if (!a) {
+      return;
+    }
+    const d = fxElement('pt-gleiten', a, 600, '<img alt="" src="' + speicher.url(TL.WILD, 90) + '">');
+    if (d) {
+      d.style.setProperty('--dx', (z ? z.x - a.x : -a.w) + 'px');
+    }
+  }
+  /** Rosenblätter-Regen und „¡OLÉ!“ über dem ganzen Spiel. */
+  function rosenRegen(anzahl, mitOle) {
+    const wurzel = qs(T.el, '.sl');
+    if (!wurzel) {
+      return;
+    }
+    const box = document.createElement('div');
+    box.className = 'pt-rosen';
+    let h = mitOle ? '<b class="pt-ole">¡OLÉ!</b>' : '';
+    const n = Stil.sparmodus ? Math.min(14, anzahl) : anzahl;
+    for (let i = 0; i < n; i++) {
+      const x = Math.random() * 100, v = Math.random() * 0.9, d = 1.8 + Math.random() * 1.6, gr = 10 + Math.random() * 14, dreh = Math.round(Math.random() * 720 - 360);
+      h += '<i style="left:' + x.toFixed(1) + '%;width:' + gr.toFixed(0) + 'px;height:' + (gr * 0.8).toFixed(0) + 'px;animation-delay:' + v.toFixed(2) + 's;animation-duration:' + d.toFixed(2) + 's;--r:' + dreh + 'deg"></i>';
+    }
+    box.innerHTML = h;
+    wurzel.appendChild(box);
+    klang.spiele('TORO_ROSEN', { gain: 0.8 });
+    setTimeout(function () {
+      box.remove();
+    }, 4200);
+  }
+  /** Freispiel-Einzug: rote Capa fegt durchs Bild, der Stier stürmt hindurch. */
+  function stierEinzug() {
+    return new Promise(function (ok) {
+      const wurzel = qs(T.el, '.sl');
+      const box = document.createElement('div');
+      box.className = 'pt-einzug';
+      box.innerHTML = '<div class="pt-capa"></div><div class="pt-staub"></div><img class="pt-renner" alt="" src="' + speicher.url(TL.WILD, 220) + '">';
+      wurzel.appendChild(box);
+      klang.spiele('TORO_CAPA');
+      setTimeout(function () {
+        klang.spiele('TORO_ANGRIFF');
+      }, 450);
+      setTimeout(function () {
+        qs(T.el, '.pt-buehne').classList.add('stier');
+      }, 1300);
+      setTimeout(function () {
+        box.remove();
+        qs(T.el, '.pt-buehne').classList.remove('stier');
+        ok();
+      }, 2200);
+    });
+  }
+  /** Abschluss-Tafel nach dem Stierlauf. */
+  function endTafel(summe, spiele) {
+    return new Promise(function (ok) {
+      const ov = qs(T.el, '.sl-overlay');
+      ov.innerHTML = '<div class="pt-tafel"><img alt="" src="' + speicher.url(TL.WILD, 120) + '"><div class="pt-t-titel">STIERLAUF BEENDET</div>'
+        + '<div class="pt-t-summe">' + euro(summe) + '</div><div class="pt-t-unter">' + spiele + ' Freispiele · ' + (T.einsatzRunde ? (summe / T.einsatzRunde).toFixed(1).replace('.', ',') + ' × Einsatz' : '') + '</div></div>';
+      if (summe > 0) {
+        rosenRegen(40, true);
+        klang.spiele(summe >= T.einsatzRunde * 10 ? 'TORO_GEWINN_GROSS' : 'TORO_GEWINN_MITTEL');
+      } else {
+        klang.spiele('TORO_OLE', { gain: 0.6 });
+      }
+      const fertig = function () {
+        ov.innerHTML = '';
+        ok();
+      };
+      ov.addEventListener('click', fertig, { once: true });
+      setTimeout(fertig, 3200);
+    });
+  }
+  /** Gewinnklang und Effekte je nach Höhe (x = Vielfache des Einsatzes). */
+  function gewinnFeier(x) {
+    if (x >= 15) {
+      klang.spiele('TORO_GEWINN_GROSS');
+      rosenRegen(46, true);
+    } else if (x >= 3) {
+      klang.spiele('TORO_GEWINN_MITTEL');
+      if (x >= 6) {
+        rosenRegen(18, false);
+      }
+    } else {
+      klang.spiele('TORO_GEWINN', { gain: 0.8 });
+    }
+  }
   async function start() {
     if (T.frei) {
       T.schnell = true;
@@ -47287,18 +47640,17 @@ const SzenePlazatoro = (function () {
     T.leiste.startText('Stopp');
     const feld = TL.drehen(zufall, false);
     const erg = TL.auswerten(feld);
-    klang.spiele('WALZE_LAUF', { gain: 0.45 });
+    T.plazas = 0;
+    laufAn();
     T.buehne.zeigeGewinne([]);
     laeuferZeigen([]);
     await T.buehne.drehen(0, feld, { dauer: 0.75, verz: 0.18 });
+    laufAus();
     T.laeuft = false;
     const x = Math.min(erg.x, TL.MAX);
     if (x > 0) {
       T.buehne.zeigeGewinne(gewinnListe(erg));
-      klang.spiele(x >= 10 ? 'GEWINN_GROSS' : (x >= 2 ? 'TORO_GEWINN' : 'GEWINN_KLEIN'));
-      if (x >= 10) {
-        klang.spiele('TORO_OLE', { gain: 0.8 });
-      }
+      gewinnFeier(x);
       await GrossGewinn.zeige(qs(T.el, '.sl'), cent(x), T.einsatzRunde);
     }
     T.offen += cent(x);
@@ -47326,10 +47678,17 @@ const SzenePlazatoro = (function () {
     T.leiste.risikoAn(false);
     T.leiste.sperren(true);
     T.leiste.startText('Schnell');
+    // drei Plazas feiern
+    TL.auswerten(T.buehne.felder[0].raster).scatter.forEach(function (z) {
+      plazaRing(z[0], z[1]);
+    });
+    await warteMs(700);
+    await stierEinzug();
     qs(T.el, '.pt-buehne').classList.add('frei');
-    await warteMs(500);
+    T.el.classList.add('pt-frei');
     await banner(anzahl + ' FREISPIELE', 'Stierlauf: Jeder Stier füllt seine Walze und läuft nach links', 'TORO_FANFARE');
     klang.spiele('TORO_OLE', { gain: 0.7 });
+    musikAn();
     freiInfo();
     const p = T.frei;
     while (p.rest > 0 && p.startX + p.x < TL.MAX) {
@@ -47342,16 +47701,18 @@ const SzenePlazatoro = (function () {
       const fs = TL.freispiel(zufall, p.laeufer);
       if (alt.length) {
         const f = T.buehne.felder[0];
-        for (let w = 0; w < 5; w++) {
-          if (fs.gehalten.indexOf(w) >= 0) {
-            f.raster[w] = [TL.WILD, TL.WILD, TL.WILD];
-          } else if (alt.indexOf(w) >= 0) {
-            f.raster[w] = fs.roh[w].slice();
-          }
-        }
-        laeuferZeigen(fs.gehalten);
+        laeuferZeigen([]);
+        alt.forEach(function (w) {
+          f.raster[w] = fs.gehalten.indexOf(w) >= 0 ? [TL.WILD, TL.WILD, TL.WILD] : fs.roh[w].slice();
+        });
+        T.buehne.dirty = true;
+        alt.forEach(function (w) {
+          stierGleiten(w);
+        });
         klang.spiele('TORO_LAUF');
-        await warteMs(420);
+        await warteMs(480);
+        laeuferZeigen(fs.gehalten);
+        T.buehne.dirty = true;
       }
       // übrige Felder drehen
       const zellen = [];
@@ -47362,9 +47723,15 @@ const SzenePlazatoro = (function () {
           }
         }
       }
-      klang.spiele('WALZE_LAUF', { gain: 0.4 });
+      // gleitende Stiere stehen jetzt auf ihrer neuen Walze
+      fs.gehalten.forEach(function (w) {
+        T.buehne.felder[0].raster[w] = [TL.WILD, TL.WILD, TL.WILD];
+      });
+      T.plazas = 0;
       if (zellen.length) {
+        laufAn();
         await T.buehne.drehen(0, fs.roh, { zellen: zellen, dauer: 0.6, zellenVerz: 0.035 });
+        laufAus();
       }
       // neue Stiere füllen ihre Walze
       if (fs.neu.length) {
@@ -47372,6 +47739,7 @@ const SzenePlazatoro = (function () {
         const f = T.buehne.felder[0];
         fs.neu.forEach(function (w) {
           f.raster[w] = [TL.WILD, TL.WILD, TL.WILD];
+          stierSaeule(w);
         });
         laeuferZeigen(p.laeufer);
         qs(T.el, '.pt-buehne').classList.add('stier');
@@ -47388,12 +47756,15 @@ const SzenePlazatoro = (function () {
       freiInfo();
       if (c > 0) {
         T.buehne.zeigeGewinne(gewinnListe(fs.erg, false));
-        klang.spiele(x >= 10 ? 'GEWINN_GROSS' : 'TORO_GEWINN');
+        gewinnFeier(x);
       }
       if (fs.erg.frei > 0) {
         p.rest += fs.erg.frei;
         p.gesamt += fs.erg.frei;
         await warteMs(600);
+        fs.erg.scatter.forEach(function (z) {
+          plazaRing(z[0], z[1]);
+        });
         await banner('+' + fs.erg.frei + ' FREISPIELE', '', 'TORO_FANFARE');
         freiInfo();
       }
@@ -47403,9 +47774,10 @@ const SzenePlazatoro = (function () {
     T.frei = null;
     laeuferZeigen([]);
     qs(T.el, '.pt-buehne').classList.remove('frei');
+    T.el.classList.remove('pt-frei');
     qs(T.el, '.pt-info').textContent = '';
-    klang.spiele('TORO_OLE');
-    await GrossGewinn.zeige(qs(T.el, '.sl'), summe, T.einsatzRunde);
+    musikAus();
+    await endTafel(summe, p.gesamt);
     Hinweis.zeige('Stierlauf beendet: ' + euro(summe), summe > 0 ? 'gut' : '', 3000);
     T.offen += summe;
     merken();
@@ -47435,7 +47807,7 @@ const SzenePlazatoro = (function () {
     }
   }
 
-  const html = '<div class="sl pt"><div class="pt-plan"></div><div class="pt-info"></div><div class="sl-haupt"><div class="sl-buehne pt-buehne"><canvas class="sl-cv"></canvas></div></div><div class="sl-overlay"></div>'
+  const html = '<div class="sl pt"><div class="pt-plan"></div><div class="pt-info"></div><div class="sl-haupt"><div class="sl-buehne pt-buehne"><canvas class="sl-cv"></canvas><div class="pt-fx"></div></div></div><div class="sl-overlay"></div>'
     + '<div class="sl-leiste"></div></div>';
   /** Gewinnplan-Leiste über den Walzen: 5 gleiche beim aktuellen Einsatz. */
   function planZeigen() {
@@ -47506,25 +47878,60 @@ const SzenePlazatoro = (function () {
         return TL.wahl(zufall, T.frei ? TL.K.FREI[w] : TL.K.BASIS[w]);
       },
       stopp: function (l) {
-        const ziel = T.buehne.felder[0].zielRaster;
+        const f0 = T.buehne.felder[0];
+        const ziel = f0.zielRaster;
         const sp = ziel ? ziel[l.w] : [];
+        let plaza = false;
         if (l.zelle) {
           const s = ziel ? ziel[l.w][l.r0] : -1;
           if (s === TL.WILD) {
             klang.spiele('TORO_STIER', { gain: 0.6 });
           } else if (s === TL.SCATTER) {
             klang.spiele('TORO_PLAZA');
+            plazaRing(l.w, l.r0);
+            plaza = true;
           } else if (l.r0 === 2) {
-            klang.spiele('WALZE_STOPP', { gain: 0.3, rate: 0.95 + l.w * 0.04 });
+            klang.spiele('TORO_STOPP', { gain: 0.5, rate: 0.95 + l.w * 0.04 });
           }
-          return;
-        }
-        if (sp.indexOf(TL.SCATTER) >= 0) {
-          klang.spiele('TORO_PLAZA');
-        } else if (sp.indexOf(TL.WILD) >= 0) {
-          klang.spiele('TORO_KASTAGNETTEN', { gain: 0.7 });
         } else {
-          klang.spiele('WALZE_STOPP', { gain: 0.35, rate: 0.95 + l.w * 0.04 });
+          klang.spiele('TORO_STOPP', { gain: 0.55, rate: 0.95 + l.w * 0.04 });
+          const r = sp.indexOf(TL.SCATTER);
+          if (r >= 0) {
+            klang.spiele('TORO_PLAZA');
+            plazaRing(l.w, r);
+            plaza = true;
+          } else if (sp.indexOf(TL.WILD) >= 0) {
+            klang.spiele('TORO_KASTAGNETTEN', { gain: 0.6 });
+          }
+        }
+        if (plaza) {
+          T.plazas++;
+        }
+        // Spannung: 2 Plazas liegen, es laufen noch Walzen -> langsamer auslaufen, Tremolo und Herzschlag
+        if (T.plazas === 2 && !T.spannung) {
+          const offen = f0.laeufe.filter(function (x) {
+            return !x.fertig && x !== l;
+          });
+          if (offen.length) {
+            T.spannung = true;
+            let k = 0;
+            const spalten = [];
+            offen.forEach(function (x) {
+              if (spalten.indexOf(x.w) < 0) {
+                spalten.push(x.w);
+              }
+            });
+            offen.forEach(function (x) {
+              k = spalten.indexOf(x.w) + 1;
+              x.ende += 0.9 * k;
+            });
+            if (T.laufTon) {
+              T.laufTon.setze(0.25);
+            }
+            T.spannTon = klang.schleife('TORO_SPANNUNG');
+            T.spannTon.setze(0.7);
+            qs(T.el, '.pt-buehne').classList.add('spannung');
+          }
         }
       },
       extra: function (g, f, w, r, x, y, z, art) {
@@ -47604,6 +48011,8 @@ const SzenePlazatoro = (function () {
     },
     verlassen: function () {
       T.leiste.autoAus();
+      laufAus();
+      musikAus();
       offenNehmen();
     },
     darfVerlassen: function () {
@@ -47637,7 +48046,7 @@ const SzenePlazatoro = (function () {
   sz.quoteText = function () {
     return 'QUOTE 96 %';
   };
-  sz.test = { T: T, start: start, freispiele: freispiele };
+  sz.test = { T: T, TL: TL, start: start, freispiele: freispiele };
   NEUE_SZENEN.SzenePlazatoro = sz;
   return sz;
 })();
