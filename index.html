@@ -46869,15 +46869,17 @@ const ToroLogik = (function () {
     [1.33, 1.21, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
   ];
   const FREI = [
-    [0.835, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.835, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.835, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.835, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.835, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
+    [0.29, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.29, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.29, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.29, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.29, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
   ];
   const K = { BASIS: BASIS, FREI: FREI };
   // Freispiele kaufen: Preis in Vielfachen des Einsatzes für 10 Freispiele (Quote ~96 %)
   const KAUF = 50;
+  // Freispiele beginnen mit klebenden Stieren auf den mittleren Walzen (gleichmäßigere Freispiel-Gewinne)
+  const START_STIER = 2;
 
   function wahl(rnd, gw) {
     let t = 0;
@@ -46988,10 +46990,22 @@ const ToroLogik = (function () {
     const erg = auswerten(feld);
     return { feld: feld, neu: neu, erg: erg };
   }
+  /** Start-Stier der Freispiele: klebt von Anfang an auf einer der mittleren Walzen (2 bis 4). */
+  function startStier(rnd) {
+    return [1 + Math.floor(rnd() * 3), Math.floor(rnd() * 3)];
+  }
   /** Wert einer Freispiel-Serie (Simulation). */
   function serie(rnd, anzahl, schon) {
     let frei = anzahl, fx = 0, n = 0;
     const kleben = [];
+    while (kleben.length < START_STIER) {
+      const z = startStier(rnd);
+      if (!kleben.some(function (k) {
+        return k[0] === z[0] && k[1] === z[1];
+      })) {
+        kleben.push(z);
+      }
+    }
     while (frei > 0 && (schon || 0) + fx < MAX) {
       frei--;
       n++;
@@ -47010,7 +47024,7 @@ const ToroLogik = (function () {
   }
   return {
     N_SYM: N_SYM, WILD: WILD, SCATTER: SCATTER, NAMEN: NAMEN, PLAN: PLAN, SCATTER_PLAN: SCATTER_PLAN, FREISPIELE: FREISPIELE,
-    LINIEN: LINIEN, LE: LE, MAX: MAX, K: K, KAUF: KAUF, wahl: wahl, drehen: drehen, auswerten: auswerten, freispiel: freispiel, serie: serie, runde: runde
+    LINIEN: LINIEN, LE: LE, MAX: MAX, K: K, KAUF: KAUF, wahl: wahl, drehen: drehen, auswerten: auswerten, freispiel: freispiel, serie: serie, startStier: startStier, START_STIER: START_STIER, runde: runde
   };
 })();
 if (typeof module !== 'undefined' && module.exports) {
@@ -47719,11 +47733,30 @@ const SzenePlazatoro = (function () {
     await stierEinzug();
     qs(T.el, '.pt-buehne').classList.add('frei');
     T.el.classList.add('pt-frei');
-    await banner(anzahl + ' FREISPIELE', 'Jeder Stier bleibt bis zum Ende auf seinem Feld stehen', 'TORO_FANFARE');
+    await banner(anzahl + ' FREISPIELE', 'Mit ' + TL.START_STIER + ' Start-Stieren – jeder Stier bleibt bis zum Ende stehen', 'TORO_FANFARE');
     klang.spiele('TORO_OLE', { gain: 0.7 });
     musikAn();
     freiInfo();
     const p = T.frei;
+    // Start-Stiere: kleben von Anfang an auf den mittleren Walzen
+    while (p.kleben.length < TL.START_STIER) {
+      const z = TL.startStier(zufall);
+      if (p.kleben.some(function (k) {
+        return k[0] === z[0] && k[1] === z[1];
+      })) {
+        continue;
+      }
+      p.kleben.push(z);
+      T.buehne.felder[0].raster[z[0]][z[1]] = TL.WILD;
+      stierKlebt(z[0], z[1]);
+      laeuferZeigen(p.kleben);
+      qs(T.el, '.pt-buehne').classList.add('stier');
+      klang.spiele('TORO_STIER');
+      klang.spiele('TORO_KASTAGNETTEN', { gain: 0.7 });
+      freiInfo();
+      await warteMs(750);
+      qs(T.el, '.pt-buehne').classList.remove('stier');
+    }
     while (p.rest > 0 && p.startX + p.x < TL.MAX) {
       p.rest--;
       p.nr++;
@@ -47809,7 +47842,7 @@ const SzenePlazatoro = (function () {
     klang.spiele('KNOPF');
     const f = Fenster.oeffne({ titel: 'Freispiele kaufen', klasse: 'dunkel pt-kauf-fenster', html: '<div class="pt-kauf-box"><img alt="" src="' + speicher.url(TL.SCATTER, 90) + '">'
       + '<p><b>10 Freispiele</b> für <b>' + euro(preis) + '</b> (' + TL.KAUF + ' × Einsatz von ' + euro(e) + ').</p>'
-      + '<p class="klein-c">Jeder Stier, der in den Freispielen landet, bleibt bis zum Ende stehen. Im Schnitt bringen 10 Freispiele etwa 48 × Einsatz – Quote rund 96 %, wie das normale Spiel.</p>'
+      + '<p class="klein-c">Jeder Stier, der in den Freispielen landet, bleibt bis zum Ende stehen. Start mit ' + TL.START_STIER + ' klebenden Stieren. Im Schnitt bringen 10 Freispiele etwa 48 × Einsatz, typisch 15 bis 60 × – Quote rund 96 %, wie das normale Spiel.</p>'
       + '<div class="pt-kauf-k"><button class="pt-kauf-nein">Abbrechen</button><button class="pt-kauf-ja">Kaufen</button></div></div>' });
     qs(f.el, '.pt-kauf-nein').addEventListener('click', function () {
       f.schliessen();
@@ -47900,6 +47933,7 @@ const SzenePlazatoro = (function () {
         + '<p>Plaza irgendwo: ' + H.bild(sp, 1, 28) + ' 3 × = <b>' + geld(TL.SCATTER_PLAN[0]) + '</b>, 4 × = <b>' + geld(TL.SCATTER_PLAN[1]) + '</b>, 5 × = <b>' + geld(TL.SCATTER_PLAN[2]) + '</b></p>' },
       { titel: 'Freispiele', html: '<div class="sh-bilder">' + H.bild(sp, 0, 60) + H.bild(sp, 1, 60) + '</div>' + H.schritte([
         '<b>3, 4 oder 5 Plazas</b> geben <b>10 Freispiele</b>. In den Freispielen bringen 3 Plazas <b>10 weitere</b>.',
+        'Die Freispiele beginnen mit <b>' + TL.START_STIER + ' Start-Stieren</b> auf den mittleren Walzen.',
         'Jeder <b>Stier</b>, der in den Freispielen landet, <b>bleibt auf seinem Feld stehen</b> – bis die Freispiele vorbei sind.',
         'Mit jedem Freispiel können neue Stiere dazukommen. Je mehr Stiere stehen, desto mehr Linien gewinnen.',
         '<b>Freispiele kaufen:</b> 10 Freispiele für <b>' + TL.KAUF + ' × Einsatz</b> (' + geld(TL.KAUF) + '). Im Schnitt bringen sie etwa 48 × Einsatz – Quote rund 96 %.'
