@@ -41077,9 +41077,10 @@ WalzenBuehne.prototype.zeichne = function () {
         }
         const s = f.raster[w][r];
         if (s !== null && s !== undefined && s >= 0) {
-          const px = z * 0.86 * sk;
+          const anteil = self.opt.vollSym && self.opt.vollSym(s) ? 1 : 0.86;
+          const px = z * anteil * (anteil === 1 ? 1 : sk);
           g.globalAlpha = dunkel ? 0.42 : 1;
-          g.drawImage(self.opt.speicher.bild(s, Math.round(z * 0.86 * d)), x + (z - px) / 2, y + (z - px) / 2, px, px);
+          g.drawImage(self.opt.speicher.bild(s, Math.round(z * anteil * d)), x + (z - px) / 2, y + (z - px) / 2, px, px);
           g.globalAlpha = 1;
         }
         if (self.opt.extra && f.extras && f.extras[w][r]) {
@@ -41108,7 +41109,7 @@ WalzenBuehne.prototype.zeichne = function () {
       const k0 = Math.max(0, Math.floor(o) - 1), k1 = Math.min(l.band.length - 1, Math.ceil(o + l.reihen) + 1);
       for (let k = k0; k <= k1; k++) {
         const yy = y0 + (k - o) * z;
-        const px = z * 0.86;
+        const px = z * (self.opt.vollSym && self.opt.vollSym(l.band[k]) ? 1 : 0.86);
         g.globalAlpha = 0.95;
         g.drawImage(self.opt.speicher.bild(l.band[k], Math.round(px * d)), x + (z - px) / 2, yy + (z - px) / 2, px, px);
       }
@@ -42030,18 +42031,97 @@ const SzeneZaubermoench = (function () {
     g.fill();
     g.restore();
   }
-  // großer Mönch über eine ganze Walze: Symbole 10 (oben), 11 (Mitte), 12 (unten) zeigen je ein Drittel
-  function maleGross(g, teil, r) {
-    g.save();
-    g.translate(0, (1 - teil) * r * 2);
-    // Flammenschein dahinter
-    const gr = g.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 3);
-    gr.addColorStop(0, 'rgba(255,170,40,0.55)');
-    gr.addColorStop(0.6, 'rgba(200,40,10,0.25)');
-    gr.addColorStop(1, 'rgba(0,0,0,0)');
+  // großer Mönch über eine ganze Walze: Symbole 10 (oben), 11 (Mitte), 12 (unten) zeigen je ein Drittel.
+  // Gezeichnet für eine Spalte von 2r Breite und 6r Höhe (Mitte = Mitte der mittleren Zelle).
+  function maleGrossMoench(g, r) {
+    // Flammenschein
+    const gr = g.createRadialGradient(0, -r * 0.6, r * 0.3, 0, -r * 0.4, r * 3.4);
+    gr.addColorStop(0, 'rgba(255,170,40,0.6)');
+    gr.addColorStop(0.55, 'rgba(200,40,10,0.28)');
+    gr.addColorStop(1, 'rgba(40,0,30,0.2)');
     g.fillStyle = gr;
     g.fillRect(-r, -r * 3, r * 2, r * 6);
-    maleMoench(g, r * 2.9);
+    // Kutte
+    g.beginPath();
+    g.moveTo(0, -r * 2.75);
+    g.bezierCurveTo(r * 0.72, -r * 2.72, r * 0.86, -r * 1.2, r * 0.9, r * 0.2);
+    g.lineTo(r * 0.95, r * 3);
+    g.lineTo(-r * 0.95, r * 3);
+    g.lineTo(-r * 0.9, r * 0.2);
+    g.bezierCurveTo(-r * 0.86, -r * 1.2, -r * 0.72, -r * 2.72, 0, -r * 2.75);
+    g.closePath();
+    g.fillStyle = SlotMal.verlauf(g, 0, -r * 2.8, 0, r * 3, [[0, '#7a4ab4'], [0.5, '#4a2478'], [1, '#22103a']]);
+    g.fill();
+    SlotMal.kontur(g, r * 0.06);
+    // Falten
+    g.strokeStyle = 'rgba(0,0,0,0.3)';
+    g.lineWidth = r * 0.05;
+    [-0.45, 0, 0.45].forEach(function (x) {
+      g.beginPath();
+      g.moveTo(x * r * 0.8, r * 0.4);
+      g.quadraticCurveTo(x * r * 1.1, r * 1.8, x * r * 1.2, r * 2.95);
+      g.stroke();
+    });
+    // Kapuze innen, Gesicht im Schatten
+    g.beginPath();
+    g.ellipse(0, -r * 1.55, r * 0.56, r * 0.8, 0, 0, Math.PI * 2);
+    g.fillStyle = '#140820';
+    g.fill();
+    // Bart
+    g.beginPath();
+    g.moveTo(-r * 0.4, -r * 1.3);
+    g.quadraticCurveTo(0, -r * 0.05, r * 0.4, -r * 1.3);
+    g.quadraticCurveTo(0, -r * 0.95, -r * 0.4, -r * 1.3);
+    g.fillStyle = '#4a3424';
+    g.fill();
+    // glühende Augen
+    [-1, 1].forEach(function (sx) {
+      g.save();
+      g.beginPath();
+      g.ellipse(sx * r * 0.21, -r * 1.68, r * 0.12, r * 0.065, sx * -0.2, 0, Math.PI * 2);
+      g.fillStyle = '#b6ff5a';
+      g.shadowColor = '#b6ff5a';
+      g.shadowBlur = r * 0.45;
+      g.fill();
+      g.restore();
+    });
+    // Hände mit Zauberkugel
+    g.beginPath();
+    g.arc(0, r * 0.55, r * 0.34, 0, Math.PI * 2);
+    g.fillStyle = SlotMal.radial(g, 0, r * 0.55, r * 0.4, [[0, '#eaffc0'], [0.5, '#7ae04a'], [1, '#1a5a10']]);
+    g.save();
+    g.shadowColor = '#9cff5a';
+    g.shadowBlur = r * 0.6;
+    g.fill();
+    g.restore();
+    SlotMal.kontur(g, r * 0.04);
+    [-1, 1].forEach(function (sx) {
+      g.beginPath();
+      g.ellipse(sx * r * 0.36, r * 0.75, r * 0.17, r * 0.11, sx * 0.5, 0, Math.PI * 2);
+      g.fillStyle = '#d9a77a';
+      g.fill();
+      SlotMal.kontur(g, r * 0.035);
+    });
+    // Gürtelschnur mit Amulett
+    g.beginPath();
+    g.moveTo(-r * 0.92, r * 1.35);
+    g.quadraticCurveTo(0, r * 1.55, r * 0.92, r * 1.35);
+    g.lineWidth = r * 0.08;
+    g.strokeStyle = '#d9a93a';
+    g.stroke();
+    g.beginPath();
+    g.arc(0, r * 1.75, r * 0.14, 0, Math.PI * 2);
+    g.fillStyle = '#ffcf3a';
+    g.fill();
+    SlotMal.kontur(g, r * 0.035);
+  }
+  function maleGross(g, teil, r) {
+    g.save();
+    g.beginPath();
+    g.rect(-r, -r, r * 2, r * 2);
+    g.clip();
+    g.translate(0, (1 - teil) * r * 2);
+    maleGrossMoench(g, r);
     g.restore();
   }
   function maler(g, s, r) {
@@ -42348,6 +42428,9 @@ const SzeneZaubermoench = (function () {
     Z.el = el;
     Z.buehne = new WalzenBuehne(qs(el, '.sl-cv'), {
       speicher: speicher,
+      vollSym: function (s) {
+        return s >= 10 && s <= 12;
+      },
       zufallSym: function () {
         // auf den laufenden Walzen blitzt der Mönch immer wieder auf
         return zufall() < 0.08 ? ML.MOENCH : ML.symbol(zufall);
@@ -42388,6 +42471,58 @@ const SzeneZaubermoench = (function () {
     });
     leiternZeichnen([]);
   }
+  /**
+   * Walzenfläche quadratisch in feste Pixel einpassen. Nur per CSS (aspect-ratio an einem gestreckten
+   * Flex-Element) rechnet Safari auf iPad/iPhone die Breite als 0 – die Walzen waren dort unsichtbar.
+   * Hochformat: Walzen oben, Leitern darunter. Querformat: Walzen links, Leitern rechts.
+   */
+  let einpassAlt = '';
+  function einpassen(erzwingen) {
+    if (!Z.el) {
+      return;
+    }
+    const haupt = qs(Z.el, '.sl-haupt'), bu = qs(Z.el, '.zm-buehne'), seite = qs(Z.el, '.zm-seite');
+    if (!haupt || !bu || !seite) {
+      return;
+    }
+    const r = haupt.getBoundingClientRect();
+    if (r.width < 20 || r.height < 20) {
+      return;
+    }
+    const W = r.width - 20, H = r.height - 12;
+    const schluessel = Math.round(W) + 'x' + Math.round(H);
+    if (!erzwingen && schluessel === einpassAlt) {
+      return;
+    }
+    einpassAlt = schluessel;
+    bu.style.flex = '0 0 auto';
+    bu.style.aspectRatio = 'auto';
+    bu.style.maxHeight = 'none';
+    bu.style.alignSelf = 'center';
+    let seiteMass;
+    if (H > W * 1.05) {
+      haupt.style.flexDirection = 'column';
+      haupt.style.alignItems = 'stretch';
+      const seite0 = Math.max(220, H * 0.36);
+      const kante = Math.max(120, Math.floor(Math.min(W, H - seite0 - 10)));
+      bu.style.width = bu.style.height = kante + 'px';
+      seite.style.flex = '1 1 auto';
+      seite.style.width = 'auto';
+      seiteMass = 'hoch';
+    } else {
+      haupt.style.flexDirection = 'row';
+      haupt.style.alignItems = 'stretch';
+      const seiteW = Math.min(420, Math.max(230, W * 0.38));
+      const kante = Math.max(120, Math.floor(Math.min(W - seiteW - 10, H)));
+      bu.style.width = bu.style.height = kante + 'px';
+      seite.style.flex = '0 0 ' + Math.floor(Math.min(420, W - kante - 10)) + 'px';
+      seite.style.width = '';
+      seiteMass = 'quer';
+    }
+    haupt.style.justifyContent = 'center';
+    haupt.setAttribute('data-form', seiteMass);
+    Z.buehne.layout();
+  }
   function vorschau(g, p, zeit) {
     g.fillStyle = radial(g, p.x + p.w / 2, p.y + p.h / 2, Math.max(p.w, p.h) * 0.7, [[0, C(70, 30, 110)], [1, C(18, 6, 30)]]);
     g.fillRect(p.x, p.y, p.w, p.h);
@@ -42412,6 +42547,7 @@ const SzeneZaubermoench = (function () {
   const sz = domSzene({
     name: SPIEL, titel: 'ZAUBERMÖNCH', klasse: 'slot', html: html, regeln: regeln, init: init, hilfeStart: true,
     betreten: function () {
+      einpassen(true);
       Z.buehne.layout();
       leiternZeichnen([]);
     },
@@ -42426,10 +42562,12 @@ const SzeneZaubermoench = (function () {
     },
     layout: function () {
       if (Z.buehne) {
+        einpassen(true);
         Z.buehne.layout();
       }
     },
     update: function (dt) {
+      einpassen(false);
       Z.buehne.update(dt);
       Z.buehne.zeichne();
       if (Z.autoUhr > 0) {
