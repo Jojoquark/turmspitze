@@ -2543,25 +2543,29 @@ input, textarea, select {
 /* ---------------------------------------------------------------- gemeinsame Leuchtanzeige (Merkur) */
 .ds-zaubermoench .sl-e-wert, .ds-zaubermoench .sl-gewinn,
 .ds-niljuwelen .sl-e-wert, .ds-niljuwelen .sl-gewinn,
-.ds-sonnenernte .sl-e-wert, .ds-sonnenernte .sl-gewinn {
+.ds-sonnenernte .sl-e-wert, .ds-sonnenernte .sl-gewinn,
+.ds-plazatoro .sl-e-wert, .ds-plazatoro .sl-gewinn {
   padding: 3px 10px 4px; border-radius: 6px; background: #050302; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .ds-zaubermoench .sl-e-wert b, .ds-zaubermoench .sl-gewinn b,
 .ds-niljuwelen .sl-e-wert b, .ds-niljuwelen .sl-gewinn b,
-.ds-sonnenernte .sl-e-wert b, .ds-sonnenernte .sl-gewinn b {
+.ds-sonnenernte .sl-e-wert b, .ds-sonnenernte .sl-gewinn b,
+.ds-plazatoro .sl-e-wert b, .ds-plazatoro .sl-gewinn b {
   font: 700 17px/1.15 Orbitron, "Lilita One", monospace; letter-spacing: 0.04em;
 }
 .ds-zaubermoench .sl-e-wert small, .ds-zaubermoench .sl-gewinn small,
 .ds-niljuwelen .sl-e-wert small, .ds-niljuwelen .sl-gewinn small,
-.ds-sonnenernte .sl-e-wert small, .ds-sonnenernte .sl-gewinn small { font: 700 9px Orbitron, Nunito, sans-serif; letter-spacing: 0.14em; }
+.ds-sonnenernte .sl-e-wert small, .ds-sonnenernte .sl-gewinn small,
+.ds-plazatoro .sl-e-wert small, .ds-plazatoro .sl-gewinn small { font: 700 9px Orbitron, Nunito, sans-serif; letter-spacing: 0.14em; }
 .ds-zaubermoench .sl-risiko, .ds-zaubermoench .sl-auto, .ds-zaubermoench .sl-start,
 .ds-niljuwelen .sl-risiko, .ds-niljuwelen .sl-auto, .ds-niljuwelen .sl-start,
-.ds-sonnenernte .sl-risiko, .ds-sonnenernte .sl-auto, .ds-sonnenernte .sl-start {
+.ds-sonnenernte .sl-risiko, .ds-sonnenernte .sl-auto, .ds-sonnenernte .sl-start,
+.ds-plazatoro .sl-risiko, .ds-plazatoro .sl-auto, .ds-plazatoro .sl-start {
   border-radius: 8px; text-transform: uppercase; font: 800 14px Orbitron, "Lilita One", sans-serif; letter-spacing: 0.08em;
   border: 2px solid rgba(0, 0, 0, 0.55); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 3px 0 rgba(0, 0, 0, 0.6);
 }
-.ds-zaubermoench .sl-start:active, .ds-niljuwelen .sl-start:active, .ds-sonnenernte .sl-start:active { transform: translateY(2px); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5); }
-.ds-zaubermoench .sl-einsatz button, .ds-niljuwelen .sl-einsatz button, .ds-sonnenernte .sl-einsatz button {
+.ds-zaubermoench .sl-start:active, .ds-niljuwelen .sl-start:active, .ds-sonnenernte .sl-start:active, .ds-plazatoro .sl-start:active { transform: translateY(2px); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5); }
+.ds-zaubermoench .sl-einsatz button, .ds-niljuwelen .sl-einsatz button, .ds-sonnenernte .sl-einsatz button, .ds-plazatoro .sl-einsatz button {
   border-radius: 8px; border: 2px solid rgba(0, 0, 0, 0.5); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 rgba(0, 0, 0, 0.5);
 }
 
@@ -2734,7 +2738,7 @@ input, textarea, select {
 }
 
 /* ---------------------------------------------------------------- Hilfe-Knopf deutlicher */
-.ds-zaubermoench .ds-regeln, .ds-niljuwelen .ds-regeln, .ds-sonnenernte .ds-regeln, .ds-bonbonregen .ds-regeln, .ds-schatzstollen .ds-regeln {
+.ds-zaubermoench .ds-regeln, .ds-niljuwelen .ds-regeln, .ds-sonnenernte .ds-regeln, .ds-bonbonregen .ds-regeln, .ds-schatzstollen .ds-regeln, .ds-plazatoro .ds-regeln {
   background: #ffd84d; color: #2a1600; box-shadow: 0 0 0 0 rgba(255, 216, 77, 0.7); animation: dsHilfe 2.4s ease-out 3;
 }
 @keyframes dsHilfe { 0% { box-shadow: 0 0 0 0 rgba(255, 216, 77, 0.7); } 70% { box-shadow: 0 0 0 12px rgba(255, 216, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 216, 77, 0); } }
@@ -2762,6 +2766,7 @@ input, textarea, select {
 .th-niljuwelen .sh-tabs button.an { background: #4fe0d0; border-color: #4fe0d0; }
 .th-bonbonregen .sh-tabs button.an { background: #ff7ac8; border-color: #ff7ac8; color: #fff; }
 .th-sonnenernte .sh-tabs button.an { background: #ffb000; border-color: #ffb000; }
+.th-plazatoro .sh-tabs button.an { background: #e8382a; border-color: #e8382a; color: #fff; }
 
 /* ---------------------------------------------------------------- Zaubermönch: Annahme/Teilannahme, Feuer */
 .zm-speicher { flex-wrap: wrap; }
@@ -2859,6 +2864,49 @@ input, textarea, select {
   background: linear-gradient(180deg, #123a8c, #061a4c); border: 3px solid #e9c36e; box-shadow: 0 0 0 4px #1a3c9a, 0 0 60px rgba(80, 200, 255, 0.6); text-shadow: 0 2px 0 #000; }
 .nj-buehne.maske { animation: njMaske 0.8s ease-out; }
 @keyframes njMaske { 0% { filter: brightness(1); } 30% { filter: brightness(1.9) saturate(1.4); box-shadow: 0 0 0 4px #e9c36e, 0 0 80px 20px rgba(255, 220, 120, 0.9); } 100% { filter: brightness(1); } }
+
+
+/* ---------------------------------------------------------------- PLAZA TORO: Stierkampfarena, Sand, Rot und Gold */
+.ds-plazatoro {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 120%, rgba(255, 210, 120, 0.06) 0deg 6deg, transparent 6deg 12deg),
+    radial-gradient(ellipse 90% 45% at 50% 105%, #e8b870 0%, #b8743a 40%, transparent 72%),
+    radial-gradient(ellipse at 50% 0%, #c8281a 0%, #7a0c08 45%, #2a0402 100%);
+}
+.ds-plazatoro .ds-kopf { background: linear-gradient(180deg, #b01810, #5a0604); border-bottom: 3px solid #f0c040; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5); }
+.ds-plazatoro .ds-titel { font: 400 26px/1 "Lilita One", sans-serif; color: #ffd84a; letter-spacing: 0.08em; text-shadow: 0 2px 0 #4a0400, 0 0 14px rgba(255, 170, 40, 0.5); }
+.pt-buehne {
+  background: radial-gradient(circle at 50% 30%, #4a0c06, #1a0302);
+  border: 4px solid #f0c040; border-radius: 16px;
+  box-shadow: 0 0 0 4px #7a0a06, 0 0 0 7px #c8902a, 0 18px 50px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0, 0, 0, 0.7);
+}
+.pt-buehne.frei { border-color: #ff5a2a; box-shadow: 0 0 0 4px #7a0a06, 0 0 0 7px #ffcf3a, 0 0 40px rgba(255, 90, 40, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.7); }
+.pt-buehne.stier { animation: ptStier 0.65s ease-out; }
+@keyframes ptStier { 0% { transform: translateX(0); filter: brightness(1); } 15% { transform: translateX(-6px); filter: brightness(1.6); } 30% { transform: translateX(6px); } 45% { transform: translateX(-4px); } 60% { transform: translateX(3px); } 100% { transform: none; filter: brightness(1); } }
+.pt-info { text-align: center; font: 400 17px "Lilita One", sans-serif; color: #ffe08a; letter-spacing: 0.05em; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); }
+.pt-info:not(:empty) { padding: 4px 0 0; }
+.pt-info b { color: #fff; }
+.pt-plan { display: flex; justify-content: center; gap: 4px; padding: 12px 8px 0; flex-wrap: wrap; }
+.pt-plan div { display: flex; align-items: center; gap: 3px; padding: 2px 8px 2px 3px; border-radius: 999px; background: rgba(60, 6, 2, 0.8); border: 1px solid #f0c040; }
+.pt-plan img { width: 26px; height: 26px; }
+.pt-plan b { font: 700 12px Orbitron, Nunito, sans-serif; color: #ffe08a; }
+.ds-plazatoro .sl-haupt { justify-content: center; align-items: center; }
+.ds-plazatoro .pt-buehne { flex: 0 1 auto; aspect-ratio: 1.72; height: calc(100% - 28px); max-height: calc(100% - 28px); max-width: calc(100% - 40px); align-self: center; }
+@media (max-width: 560px) { .ds-plazatoro .pt-buehne { height: auto; width: calc(100% - 40px); max-height: none; } }
+.ds-plazatoro .sl-leiste { background: linear-gradient(180deg, #e8b870, #a8642a); border-top: 3px solid #b01810; }
+.ds-plazatoro .sl-e-wert b, .ds-plazatoro .sl-gewinn b { color: #ff5a2a; text-shadow: 0 0 8px rgba(255, 80, 30, 0.9); }
+.ds-plazatoro .sl-e-wert small, .ds-plazatoro .sl-gewinn small { color: #e8b870; }
+.ds-plazatoro .sl-gewinn.an b { color: #ffd84a; text-shadow: 0 0 10px rgba(255, 210, 70, 0.9); }
+.ds-plazatoro .sl-einsatz button { background: linear-gradient(180deg, #b01810, #5a0604); color: #ffd84a; }
+.ds-plazatoro .sl-start { background: linear-gradient(180deg, #ffe08a, #f0a020 55%, #b06008); color: #4a0800; }
+.ds-plazatoro .sl-risiko { background: linear-gradient(180deg, #ff5a4a, #9a0a10); }
+.ds-plazatoro .sl-auto { background: linear-gradient(180deg, #2a3a8a, #10184a); }
+.ds-plazatoro .sl-auto.an { background: linear-gradient(180deg, #ffe08a, #f0a020); color: #4a0800; }
+.pt-banner { pointer-events: none; animation: seBanner 1.8s ease-out forwards; text-align: center; }
+.pt-banner span { display: block; padding: 14px 28px; border-radius: 16px; font: 400 clamp(26px, 7vmin, 52px) "Lilita One", sans-serif; color: #ffd84a; letter-spacing: 0.04em;
+  background: radial-gradient(circle, #e0281a, #6a0604); border: 4px solid #f0c040; box-shadow: 0 0 0 4px #6a0604, 0 0 60px rgba(255, 90, 40, 0.7); text-shadow: 0 3px 0 #3a0200; }
+.pt-banner small { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(40, 4, 2, 0.85); color: #ffe9b0; font: 700 14px Nunito, sans-serif; }
+.pt-risiko .sl-r-sprosse.ist, .pt-risiko .sl-r-sprosse.licht { background: linear-gradient(90deg, #e0281a, #ffcf3a); color: #2a0400; }
 
 /* ---------------------------------------------------------------- ANGELGLÜCK: See, Holzsteg, Unterwasserwelt, Angel-Slot */
 .ds-angelglueck {
@@ -4963,7 +5011,8 @@ const TOENE = ['KNOPF', 'DREH', 'STOPP', 'SONNE', 'TEUFEL', 'SPITZE', 'JACKPOT',
   'STUFE1', 'STUFE2', 'STUFE3', 'STUFE4', 'STUFE5', 'STUFE6', 'STUFE7', 'STUFE8', 'STUFE9', 'STUFE10',
   'GEWINN_KLEIN', 'GEWINN_MITTEL', 'GEWINN_GROSS', 'VERLUST',
   'CHIP', 'CHIPS', 'KARTE_GEBEN', 'KARTE_DREHEN', 'MISCHEN', 'KUGEL_KLACK', 'KUGEL_FACH', 'KUGEL_ROLL', 'BLACKJACK',
-  'WALZE_LAUF', 'WALZE_STOPP', 'BUCH', 'SPANNUNG', 'ZAEHL', 'FREISPIELE', 'EXPANDIEREN', 'SEITE', 'LINIE'];
+  'WALZE_LAUF', 'WALZE_STOPP', 'BUCH', 'SPANNUNG', 'ZAEHL', 'FREISPIELE', 'EXPANDIEREN', 'SEITE', 'LINIE',
+  'TORO_GITARRE', 'TORO_KASTAGNETTEN', 'TORO_STIER', 'TORO_PLAZA', 'TORO_FANFARE', 'TORO_OLE', 'TORO_LAUF', 'TORO_GEWINN'];
 
 // Hall-Anteil je Ton (0 = trocken)
 const HALL = {
@@ -4972,10 +5021,10 @@ const HALL = {
   WALZE_LAUF: 0.05, WALZE_STOPP: 0.06, ZAEHL: 0.03, SEITE: 0.06, SPANNUNG: 0.25, BUCH: 0.3, FREISPIELE: 0.3, EXPANDIEREN: 0.3
 };
 // Grundpegel je Ton: Verlust- und Warnklaenge bewusst leiser als Gewinne, haeufige Klaenge dezent
-const PEGEL = { TEUFEL: 0.47, VERLUST: 0.5, RISIKO_VERLOREN: 0.5, HERZ: 0.58, STOPP: 0.65, FEHLER: 0.72, WALZE_STOPP: 0.6, EXPANDIEREN: 1.7 };
+const PEGEL = { TORO_KASTAGNETTEN: 0.8, TORO_LAUF: 0.9, TEUFEL: 0.47, VERLUST: 0.5, RISIKO_VERLOREN: 0.5, HERZ: 0.58, STOPP: 0.65, FEHLER: 0.72, WALZE_STOPP: 0.6, EXPANDIEREN: 1.7 };
 // Anzahl gleichzeitiger Wiedergaben je Ton
 const POOL = { MUENZE: 5, STOPP: 3, KNOPF: 3, CHIP: 5, CHIPS: 3, KARTE_GEBEN: 4, KUGEL_KLACK: 4, KUGEL_FACH: 4, WALZE_STOPP: 5, ZAEHL: 3,
-  SEITE: 3, BUCH: 3, LINIE: 2 };
+  SEITE: 3, BUCH: 3, LINIE: 2, TORO_KASTAGNETTEN: 3, TORO_STIER: 3, TORO_PLAZA: 3 };
 
 function midi(n) {
   return 440 * Math.pow(2, (n - 69) / 12);
@@ -5340,6 +5389,43 @@ class Klang {
     }
   }
 
+  /** Gezupfte Saite (Karplus-Strong): Gitarrenton mit natuerlichem Abklingen. hell 0..1 = Anschlag. */
+  static zupf(buf, rate, start, f, amp, dauer, hell, seed) {
+    const s0 = Math.floor(start * rate);
+    const n = Math.min(Math.floor(dauer * rate), buf.length - s0);
+    if (n <= 0) {
+      return;
+    }
+    const p = Math.max(2, Math.round(rate / f));
+    const r = seedZufall((seed || 1) * 104729 + Math.round(f));
+    const ring = new Float32Array(p);
+    let tp = 0;
+    const h = hell === undefined ? 0.6 : hell;
+    for (let i = 0; i < p; i++) {
+      const x = r() * 2 - 1;
+      tp = tp * (1 - h) + x * h;
+      ring[i] = tp;
+    }
+    let k = 0;
+    const daempf = 0.996;
+    for (let i = 0; i < n; i++) {
+      const a = ring[k], b = ring[(k + 1) % p];
+      const v = a;
+      ring[k] = (a + b) * 0.5 * daempf;
+      k = (k + 1) % p;
+      const env = Math.min(1, (n - i) / (rate * 0.02));
+      buf[s0 + i] += v * amp * env;
+    }
+  }
+
+  /** Rasgueado: Akkord schnell nacheinander angeschlagen (abwaerts oder aufwaerts). */
+  static schlag(buf, rate, start, noten, amp, dauer, abstand, auf, seed) {
+    const liste = auf ? noten.slice().reverse() : noten;
+    for (let i = 0; i < liste.length; i++) {
+      Klang.zupf(buf, rate, start + i * abstand, midi(liste[i]), amp * (0.8 + 0.2 * (i / liste.length)), dauer, 0.55, (seed || 1) + i * 3);
+    }
+  }
+
   static erzeuge(ton, rate) {
     const S = Klang.stimme, R = Klang.rauschBand;
     // Klangfarben
@@ -5687,6 +5773,97 @@ class Klang {
         S(b, rate, 0, 0.8, midi(67), 0.05, WARM, 0.25, 1.2, { glide: midi(79) });
         S(b, rate, 0.7, 0.4, midi(91), 0.05, GLOCKE, 0.002, 6);
         S(b, rate, 0.74, 0.4, midi(95), 0.04, GLOCKE, 0.002, 6);
+        return b;
+      }
+      // ---------------------------------------------------------------- Plaza Toro (eigene Klaenge)
+      case 'TORO_GITARRE': {
+        // Flamenco-Kadenz in E phrygisch: Am - G - F - E (Rasgueado)
+        b = Klang.puffer(2.4, rate);
+        const akk = [[45, 52, 57, 60, 64], [43, 50, 55, 59, 62], [41, 48, 53, 57, 60], [40, 47, 52, 56, 59, 64]];
+        const zeit = [0, 0.28, 0.56, 0.84];
+        for (let a = 0; a < akk.length; a++) {
+          Klang.schlag(b, rate, zeit[a], akk[a], 0.16, a === 3 ? 1.5 : 0.6, 0.014, a % 2 === 1, 10 + a);
+        }
+        Klang.schlag(b, rate, 1.0, [40, 47, 52, 56, 59, 64], 0.12, 1.3, 0.01, true, 20);
+        R(b, rate, 0, 0.02, 0.05, 2500, 2000, 1.5, 0.001, 120, 41);
+        return b;
+      }
+      case 'TORO_KASTAGNETTEN': {
+        // Kastagnetten-Wirbel: trrrr-tak
+        b = Klang.puffer(0.5, rate);
+        const t = [0, 0.045, 0.085, 0.12, 0.15, 0.3];
+        for (let i = 0; i < t.length; i++) {
+          const laut = i === t.length - 1 ? 0.5 : 0.32;
+          R(b, rate, t[i], 0.05, laut, 3200 + i * 120, 2600, 4, 0.0004, 95, 50 + i);
+          S(b, rate, t[i], 0.04, 1800 + i * 40, laut * 0.25, SINUS, 0.0005, 90);
+        }
+        return b;
+      }
+      case 'TORO_STIER': {
+        // Stier landet: tiefes Schnauben, Pauke und kurzer Kastagnetten-Akzent
+        b = Klang.puffer(0.9, rate);
+        R(b, rate, 0, 0.35, 0.16, 300, 180, 0.8, 0.03, 6, 60);
+        S(b, rate, 0.02, 0.6, 85, 0.45, SINUS, 0.003, 6, { glide: 52 });
+        S(b, rate, 0.02, 0.5, midi(40), 0.12, BLECH, 0.01, 5, { lp: 800 });
+        R(b, rate, 0.18, 0.05, 0.28, 3400, 2800, 4, 0.0004, 90, 61);
+        R(b, rate, 0.24, 0.05, 0.24, 3300, 2700, 4, 0.0004, 90, 62);
+        return b;
+      }
+      case 'TORO_PLAZA': {
+        // Plaza (Scatter): gezupfter Dreiklang aufwaerts und heller Glanz
+        b = Klang.puffer(1.2, rate);
+        const n = [64, 68, 71, 76];
+        for (let i = 0; i < n.length; i++) {
+          Klang.zupf(b, rate, i * 0.07, midi(n[i]), 0.2, 1.0, 0.7, 70 + i);
+        }
+        S(b, rate, 0.28, 0.8, midi(88), 0.05, GLOCKE, 0.002, 4);
+        return b;
+      }
+      case 'TORO_FANFARE': {
+        // Paso-doble-Fanfare zum Einzug in die Freispiele: Trompeten, Pauke, Kastagnetten, Gitarre
+        b = Klang.puffer(3.4, rate);
+        const lp = { lp: 3400, vib: 5.5, vibTiefe: 0.004 };
+        const mel = [[64, 0, 0.18], [69, 0.2, 0.18], [71, 0.4, 0.12], [72, 0.54, 0.12], [71, 0.68, 0.12], [69, 0.82, 0.3], [68, 1.16, 0.18], [69, 1.36, 0.18], [64, 1.56, 0.9]];
+        for (let i = 0; i < mel.length; i++) {
+          S(b, rate, mel[i][1], mel[i][2] + 0.06, midi(mel[i][0]), 0.11, BLECH, 0.02, i === mel.length - 1 ? 1.3 : 3, lp);
+          S(b, rate, mel[i][1], mel[i][2] + 0.06, midi(mel[i][0] - 4), 0.06, BLECH, 0.02, i === mel.length - 1 ? 1.3 : 3, lp);
+        }
+        [0, 0.4, 0.82, 1.16, 1.56].forEach(function (t, i) {
+          S(b, rate, t, 0.4, 70, 0.3, SINUS, 0.003, 9, { glide: 48 });
+          R(b, rate, t + 0.1, 0.05, 0.2, 3300, 2700, 4, 0.0004, 90, 80 + i);
+          R(b, rate, t + 0.15, 0.05, 0.16, 3300, 2700, 4, 0.0004, 90, 90 + i);
+        });
+        Klang.schlag(b, rate, 1.56, [40, 47, 52, 56, 59, 64], 0.14, 1.7, 0.012, false, 100);
+        Klang.schlag(b, rate, 1.86, [40, 47, 52, 56, 59, 64], 0.11, 1.4, 0.01, true, 110);
+        return b;
+      }
+      case 'TORO_OLE': {
+        // Publikum ruft „Olé!“: Stimmengewirr (Rauschen) und zwei Vokal-Silben
+        b = Klang.puffer(1.4, rate);
+        R(b, rate, 0, 1.3, 0.09, 500, 900, 0.7, 0.15, 2.2, 120);
+        R(b, rate, 0, 1.3, 0.05, 1200, 1500, 0.9, 0.15, 2.4, 121);
+        [0, 0.012, 0.025].forEach(function (d, i) {
+          Klang.silbe(b, rate, 0.05 + d, 0.22, 190 + i * 23, 0.32);
+          Klang.silbe(b, rate, 0.3 + d, 0.6, 240 + i * 27, 0.36);
+        });
+        return b;
+      }
+      case 'TORO_LAUF': {
+        // Stier laeuft eine Walze weiter: Hufgetrappel
+        b = Klang.puffer(0.5, rate);
+        [0, 0.09, 0.2, 0.29].forEach(function (t, i) {
+          S(b, rate, t, 0.12, 110 - i * 6, 0.3, SINUS, 0.002, 30, { glide: 70 });
+          R(b, rate, t, 0.05, 0.12, 900, 500, 1, 0.001, 70, 130 + i);
+        });
+        return b;
+      }
+      case 'TORO_GEWINN': {
+        // Linien-Gewinn: kurzer gezupfter Lauf in E phrygisch-dominant
+        b = Klang.puffer(1.0, rate);
+        const n = [64, 65, 68, 69, 71, 76];
+        for (let i = 0; i < n.length; i++) {
+          Klang.zupf(b, rate, i * 0.055, midi(n[i]), 0.17, 0.8, 0.65, 140 + i);
+        }
         return b;
       }
       default: {
@@ -18463,7 +18640,7 @@ const SPIEL_NAMEN = {
   turmspitze: 'Turmspitze', roulette: 'Roulette', blackjack: 'Black Jack', sonnenbuch: 'Sonnenbuch',
   goldroulette: 'Goldzahl-Roulette', schatzstollen: 'Schatzstollen', mines: 'Mines', plinko: 'Plinko', chicken: 'Chicken',
   hoehenflug: 'Höhenflug', poker: 'Poker', zaubermoench: 'Zaubermönch', niljuwelen: 'Nil-Juwelen', sonnenernte: 'Sonnenernte',
-  bonbonregen: 'Bonbonregen', angelglueck: 'Angelglück', sportwetten: 'Sportwetten'
+  bonbonregen: 'Bonbonregen', angelglueck: 'Angelglück', sportwetten: 'Sportwetten', plazatoro: 'Plaza Toro'
 };
 const HallenEinst = {
   schluessel: 'casino.halle.v1',
@@ -18607,7 +18784,7 @@ HallenEinst.d = HallenEinst.standard();
 const BASIS_QUOTE = {
   turmspitze: 0.960, roulette: 0.973, blackjack: 0.993, sonnenbuch: 0.950, goldroulette: 0.974, schatzstollen: 0.889,
   mines: 0.99, plinko: 0.99, chicken: 0.98, hoehenflug: 0.99, poker: 1, zaubermoench: 0.962, niljuwelen: 0.94,
-  sonnenernte: 0.96, bonbonregen: 0.965, angelglueck: 0.967, sportwetten: 0.95
+  sonnenernte: 0.96, bonbonregen: 0.965, angelglueck: 0.967, sportwetten: 0.95, plazatoro: 0.96
 };
 /** Betrag mit fester Waehrung (fuer Admin und Konto-Uebersicht, unabhaengig von der aktiven Waehrung). */
 function geldText(cent, w) {
@@ -18742,6 +18919,10 @@ const Waehrung = {
         const N = NS.SzeneNiljuwelen.test.N;
         return N.laeuft || N.offen > 0 || N.power || N.wahl;
       }, 'Nil-Juwelen'],
+      [function () {
+        const T = NS.SzenePlazatoro.test.T;
+        return T.laeuft || T.offen > 0 || T.frei;
+      }, 'Plaza Toro'],
       [function () {
         const S = NS.SzeneSonnenernte.test.S;
         return S.laeuft || S.offen > 0 || S.feature || S.power || S.wahl;
@@ -28099,6 +28280,12 @@ const SzeneLobby = (function () {
       text: 'Gewinne in beide Richtungen und auf den mittleren Walzen. Ab 4 × Einsatz: Power Spins auf vier Feldern mit Goldmaske.',
       tags: ['10 LINIEN', 'POWER SPINS'], farbe: C(60, 170, 230),
       punkte: ['Gestapelte Symbole', 'Goldmaske verwandelt sich', 'Bis 5.000×']
+    },
+    {
+      id: 'plazatoro', szene: 'SzenePlazatoro', titel: 'PLAZA TORO', unter: 'STIERLAUF · 10 LINIEN',
+      text: 'Spanische Arena: Der Stier ist Wild, 3 Plazas starten 10 Freispiele. Im Stierlauf füllt jeder Stier seine Walze und läuft Spin für Spin nach links.',
+      tags: ['10 LINIEN', 'LAUFENDE WILDS', 'RISIKOLEITER'], farbe: C(225, 50, 30),
+      punkte: ['Stier = Wild, zahlt ab 2', 'Stierlauf-Freispiele', 'Risikoleiter & Karte']
     },
     {
       id: 'sonnenernte', szene: 'SzeneSonnenernte', titel: 'SONNENERNTE', unter: 'SONNEN-SPINS · POWER SPINS',
@@ -46271,6 +46458,1046 @@ const SzeneAngelglueck = (function () {
   NEUE_SZENEN.SzeneAngelglueck = sz;
   return sz;
 })();
+// ---- toro-logik.js
+// ====================================================================================
+// toro-logik.js – Mathematik von „Plaza Toro“ (eigenes Spiel): 5 Walzen × 3 Reihen, 10 Gewinnlinien
+// von links. Der Stier ist Wild (ersetzt alle Symbole außer der Plaza) und zahlt selbst schon ab 2.
+// Die Plaza ist Scatter: zahlt überall, ab 3 Stück 10 Freispiele „Stierlauf“. In den Freispielen füllt
+// jeder Stier seine ganze Walze und läuft danach mit jedem Freispiel eine Walze nach links, bis er
+// das Feld verlässt. 3 Plazas in den Freispielen geben 10 weitere Freispiele. Höchstgewinn 5000 × Einsatz.
+// Alle Gewinne in Vielfachen des Gesamteinsatzes (10 Linien).
+// ====================================================================================
+
+const ToroLogik = (function () {
+  // 0 Stier (Wild), 1 Plaza (Scatter), 2 Montera, 3 Gitarre, 4 Fächer, 5 Rose, 6 A, 7 K, 8 D, 9 B
+  const N_SYM = 10;
+  const WILD = 0, SCATTER = 1;
+  const NAMEN = ['Stier', 'Plaza', 'Montera', 'Gitarre', 'Fächer', 'Rose', 'A', 'K', 'D', 'B'];
+  // Gewinnplan in Linieneinsätzen für 2, 3, 4, 5 gleiche (von links)
+  const PLAN = [
+    [10, 100, 1000, 5000], // Stier
+    [0, 0, 0, 0],          // Plaza (Scatter, siehe SCATTER_PLAN)
+    [5, 40, 400, 2000],    // Montera
+    [0, 30, 100, 750],     // Gitarre
+    [0, 30, 100, 750],     // Fächer
+    [0, 20, 60, 250],      // Rose
+    [0, 5, 40, 150],       // A
+    [0, 5, 40, 150],       // K
+    [0, 5, 25, 100],       // D
+    [0, 5, 25, 100]        // B
+  ];
+  // Plaza irgendwo: Vielfache des Gesamteinsatzes für 3, 4, 5 Stück
+  const SCATTER_PLAN = [2, 20, 200];
+  const FREISPIELE = 10;
+  const LE = 10; // Linien
+  const LINIEN = [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [2, 2, 2, 2, 2], [0, 1, 2, 1, 0], [2, 1, 0, 1, 2], [1, 0, 0, 0, 1], [1, 2, 2, 2, 1],
+    [0, 0, 1, 2, 2], [2, 2, 1, 0, 0], [1, 2, 1, 0, 1]];
+  const MAX = 5000;
+  // Symbolgewichte je Walze (Grundspiel und Freispiele); per Simulation (6 Mio. Runden) auf ~96 % kalibriert,
+  // Freispiele etwa alle 190 Runden, im Schnitt ~40 × Einsatz
+  const BASIS = [
+    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
+  ];
+  const FREI = [
+    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
+  ];
+  const K = { BASIS: BASIS, FREI: FREI };
+
+  function wahl(rnd, gw) {
+    let t = 0;
+    for (let i = 0; i < gw.length; i++) {
+      t += gw[i];
+    }
+    let r = rnd() * t;
+    for (let i = 0; i < gw.length; i++) {
+      r -= gw[i];
+      if (r < 0) {
+        return i;
+      }
+    }
+    return gw.length - 1;
+  }
+  /** Feld [walze][reihe]; höchstens eine Plaza je Walze. */
+  function drehen(rnd, frei) {
+    const gw = frei ? K.FREI : K.BASIS;
+    const g = [];
+    for (let w = 0; w < 5; w++) {
+      const sp = [];
+      for (let r = 0; r < 3; r++) {
+        let s = wahl(rnd, gw[w]);
+        while (s === SCATTER && sp.indexOf(SCATTER) >= 0) {
+          s = wahl(rnd, gw[w]);
+        }
+        sp.push(s);
+      }
+      g.push(sp);
+    }
+    return g;
+  }
+  function linienWert(z) {
+    let nw = 0;
+    while (nw < 5 && z[nw] === WILD) {
+      nw++;
+    }
+    const wildX = nw >= 2 ? PLAN[WILD][nw - 2] : 0;
+    let sym = -1;
+    for (let i = 0; i < 5; i++) {
+      if (z[i] !== WILD) {
+        sym = z[i];
+        break;
+      }
+    }
+    let symX = 0, n = 0;
+    if (sym > SCATTER) {
+      while (n < 5 && (z[n] === sym || z[n] === WILD)) {
+        n++;
+      }
+      symX = n >= 2 ? PLAN[sym][n - 2] : 0;
+    }
+    if (wildX >= symX) {
+      return wildX ? { x: wildX, sym: WILD, n: nw } : null;
+    }
+    return { x: symX, sym: sym, n: n };
+  }
+  /** Gewinne: Linien von links (in Linieneinsätzen ÷ 10) plus Plaza irgendwo. */
+  function auswerten(g) {
+    let summe = 0;
+    const linien = [];
+    LINIEN.forEach(function (l, li) {
+      const z = [];
+      for (let w = 0; w < 5; w++) {
+        z.push(g[w][l[w]]);
+      }
+      const t = linienWert(z);
+      if (t) {
+        const x = t.x / LE;
+        linien.push({ linie: li, sym: t.sym, n: t.n, x: x });
+        summe += x;
+      }
+    });
+    const scatter = [];
+    for (let w = 0; w < 5; w++) {
+      for (let r = 0; r < 3; r++) {
+        if (g[w][r] === SCATTER) {
+          scatter.push([w, r]);
+        }
+      }
+    }
+    const sx = scatter.length >= 3 ? SCATTER_PLAN[Math.min(5, scatter.length) - 3] : 0;
+    summe += sx;
+    return { x: summe, linien: linien, scatter: scatter, scatterX: sx, frei: scatter.length >= 3 ? FREISPIELE : 0 };
+  }
+  /**
+   * Ein Freispiel. laeufer: Liste der Walzen mit laufendem Stier (wird verändert: vor dem Spin
+   * eine Walze nach links, danach kommen neu gelandete Stiere dazu).
+   * Liefert { roh (gedrehtes Feld), feld (mit vollen Stier-Walzen), gehalten (Walzen vor dem Spin), neu, erg }
+   */
+  function freispiel(rnd, laeufer) {
+    const gehalten = laeufer.map(function (w) {
+      return w - 1;
+    }).filter(function (w) {
+      return w >= 0;
+    });
+    const roh = drehen(rnd, true);
+    gehalten.forEach(function (w) {
+      roh[w] = [WILD, WILD, WILD];
+    });
+    const neu = [];
+    for (let w = 0; w < 5; w++) {
+      if (gehalten.indexOf(w) < 0 && roh[w].indexOf(WILD) >= 0) {
+        neu.push(w);
+      }
+    }
+    const alle = gehalten.concat(neu).sort();
+    const feld = roh.map(function (sp, w) {
+      return alle.indexOf(w) >= 0 ? [WILD, WILD, WILD] : sp.slice();
+    });
+    laeufer.length = 0;
+    alle.forEach(function (w) {
+      laeufer.push(w);
+    });
+    const erg = auswerten(feld);
+    return { roh: roh, feld: feld, gehalten: gehalten, neu: neu, erg: erg };
+  }
+  /** Komplette Runde für die Simulation (× Einsatz). */
+  function runde(rnd) {
+    const g = drehen(rnd, false);
+    const e = auswerten(g);
+    let x = e.x, frei = e.frei, fx = 0;
+    const laeufer = [];
+    while (frei > 0 && x + fx < MAX) {
+      frei--;
+      const f = freispiel(rnd, laeufer);
+      fx += f.erg.x;
+      frei += f.erg.frei;
+    }
+    return { x: Math.min(MAX, x + fx), frei: e.frei > 0, fx: fx };
+  }
+  return {
+    N_SYM: N_SYM, WILD: WILD, SCATTER: SCATTER, NAMEN: NAMEN, PLAN: PLAN, SCATTER_PLAN: SCATTER_PLAN, FREISPIELE: FREISPIELE,
+    LINIEN: LINIEN, LE: LE, MAX: MAX, K: K, wahl: wahl, drehen: drehen, auswerten: auswerten, freispiel: freispiel, runde: runde
+  };
+})();
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = ToroLogik;
+}
+// ---- plazatoro.js
+// ====================================================================================
+// plazatoro.js – „Plaza Toro“ (eigenes Spiel): 5 × 3, 10 Linien von links. Stier = Wild, Plaza = Scatter.
+// Ab 3 Plazas 10 Freispiele „Stierlauf“: jeder Stier füllt seine Walze und läuft mit jedem Freispiel
+// eine Walze nach links. Risiko mit Leiter oder Karte. Grafik und Klänge selbst erzeugt.
+// ====================================================================================
+
+const SzenePlazatoro = (function () {
+  const SPIEL = 'plazatoro';
+  const TL = ToroLogik;
+  const T = { el: null, buehne: null, leiste: null, offen: 0, laeuft: false, autoUhr: 0, frei: null, einsatzRunde: 0, stoppKlang: 0 };
+
+  // ---------------------------------------------------------------- Symbole (selbst gezeichnet)
+  const V = SlotMal.verlauf, RA = SlotMal.radial, KO = SlotMal.kontur;
+  /** Runde Plakette als Untergrund für die Bildsymbole. */
+  function plakette(g, r, innen, aussen, rand) {
+    g.beginPath();
+    g.arc(0, 0, r * 0.94, 0, Math.PI * 2);
+    g.fillStyle = RA(g, 0, 0, r, [[0, innen], [1, aussen]]);
+    g.fill();
+    KO(g, r * 0.07, rand || '#e8b84a');
+    g.beginPath();
+    g.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+    g.strokeStyle = 'rgba(255,230,160,0.35)';
+    g.lineWidth = r * 0.025;
+    g.stroke();
+  }
+  function maleStier(g, r) {
+    g.save();
+    plakette(g, r, '#e0301e', '#6a0606', '#ffd24a');
+    // Hörner
+    [-1, 1].forEach(function (s) {
+      g.beginPath();
+      g.moveTo(s * r * 0.3, -r * 0.3);
+      g.bezierCurveTo(s * r * 0.75, -r * 0.3, s * r * 0.9, -r * 0.55, s * r * 0.78, -r * 0.85);
+      g.bezierCurveTo(s * r * 0.7, -r * 0.55, s * r * 0.55, -r * 0.45, s * r * 0.26, -r * 0.48);
+      g.closePath();
+      g.fillStyle = V(g, 0, -r * 0.85, 0, -r * 0.3, [[0, '#fffbea'], [1, '#d9c08a']]);
+      g.fill();
+      KO(g, r * 0.05);
+    });
+    // Ohren
+    [-1, 1].forEach(function (s) {
+      g.beginPath();
+      g.ellipse(s * r * 0.52, -r * 0.18, r * 0.2, r * 0.09, s * 0.5, 0, Math.PI * 2);
+      g.fillStyle = '#2a1410';
+      g.fill();
+      KO(g, r * 0.04);
+    });
+    // Kopf
+    g.beginPath();
+    g.moveTo(-r * 0.38, -r * 0.45);
+    g.quadraticCurveTo(0, -r * 0.6, r * 0.38, -r * 0.45);
+    g.quadraticCurveTo(r * 0.45, r * 0.1, r * 0.3, r * 0.5);
+    g.quadraticCurveTo(0, r * 0.72, -r * 0.3, r * 0.5);
+    g.quadraticCurveTo(-r * 0.45, r * 0.1, -r * 0.38, -r * 0.45);
+    g.closePath();
+    g.fillStyle = RA(g, 0, -r * 0.1, r * 0.75, [[0, '#5a3426'], [0.6, '#2c1610'], [1, '#120806']]);
+    g.fill();
+    KO(g, r * 0.06);
+    // Stirnlocke
+    g.beginPath();
+    g.ellipse(0, -r * 0.4, r * 0.18, r * 0.08, 0, 0, Math.PI * 2);
+    g.fillStyle = '#120806';
+    g.fill();
+    // Augen (glühend)
+    [-1, 1].forEach(function (s) {
+      g.save();
+      g.beginPath();
+      g.ellipse(s * r * 0.18, -r * 0.12, r * 0.085, r * 0.05, s * -0.35, 0, Math.PI * 2);
+      g.fillStyle = '#ffcf3a';
+      g.shadowColor = '#ff7a00';
+      g.shadowBlur = r * 0.2;
+      g.fill();
+      g.restore();
+      g.beginPath();
+      g.arc(s * r * 0.18, -r * 0.12, r * 0.03, 0, Math.PI * 2);
+      g.fillStyle = '#1a0500';
+      g.fill();
+    });
+    // Schnauze
+    g.beginPath();
+    g.ellipse(0, r * 0.38, r * 0.25, r * 0.15, 0, 0, Math.PI * 2);
+    g.fillStyle = V(g, 0, r * 0.25, 0, r * 0.53, [[0, '#9a6a58'], [1, '#5a3426']]);
+    g.fill();
+    KO(g, r * 0.04);
+    [-1, 1].forEach(function (s) {
+      g.beginPath();
+      g.ellipse(s * r * 0.1, r * 0.38, r * 0.045, r * 0.03, 0, 0, Math.PI * 2);
+      g.fillStyle = '#1a0806';
+      g.fill();
+    });
+    // Nasenring
+    g.beginPath();
+    g.arc(0, r * 0.5, r * 0.1, 0.1 * Math.PI, 0.9 * Math.PI);
+    g.lineWidth = r * 0.045;
+    g.strokeStyle = '#ffd24a';
+    g.stroke();
+    // WILD-Band
+    g.save();
+    SlotMal.rund(g, -r * 0.5, r * 0.62, r * 1.0, r * 0.28, r * 0.08);
+    g.fillStyle = V(g, 0, r * 0.62, 0, r * 0.9, [[0, '#ffe680'], [1, '#c98a10']]);
+    g.fill();
+    KO(g, r * 0.035, '#5a2a00');
+    g.font = '400 ' + Math.round(r * 0.24) + 'px "Lilita One", sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = '#7a0a00';
+    g.fillText('WILD', 0, r * 0.77);
+    g.restore();
+    g.restore();
+  }
+  function malePlaza(g, r) {
+    g.save();
+    // Sonnenstrahlen
+    g.save();
+    g.shadowColor = '#ffcf3a';
+    g.shadowBlur = r * 0.35;
+    g.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8, a2 = a + Math.PI / 16;
+      g.lineTo(Math.cos(a) * r * 0.98, Math.sin(a) * r * 0.98);
+      g.lineTo(Math.cos(a2) * r * 0.72, Math.sin(a2) * r * 0.72);
+    }
+    g.closePath();
+    g.fillStyle = RA(g, 0, 0, r, [[0, '#fff3b0'], [0.6, '#ffb21a'], [1, '#d0600a']]);
+    g.fill();
+    g.restore();
+    KO(g, r * 0.04, '#7a3000');
+    // Arena: Ellipse mit Bögen
+    g.beginPath();
+    g.ellipse(0, r * 0.12, r * 0.62, r * 0.42, 0, 0, Math.PI * 2);
+    g.fillStyle = V(g, 0, -r * 0.3, 0, r * 0.55, [[0, '#fff0d0'], [1, '#d99a5a']]);
+    g.fill();
+    KO(g, r * 0.05, '#6a2a00');
+    g.save();
+    g.beginPath();
+    g.ellipse(0, r * 0.12, r * 0.62, r * 0.42, 0, 0, Math.PI * 2);
+    g.clip();
+    g.fillStyle = '#b02a14';
+    g.fillRect(-r, r * 0.02, r * 2, r * 0.09);
+    for (let i = -5; i <= 5; i++) {
+      g.beginPath();
+      g.arc(i * r * 0.12, r * 0.34, r * 0.045, Math.PI, 0);
+      g.lineTo(i * r * 0.12 + r * 0.045, r * 0.44);
+      g.lineTo(i * r * 0.12 - r * 0.045, r * 0.44);
+      g.closePath();
+      g.fillStyle = '#6a2a10';
+      g.fill();
+    }
+    g.restore();
+    // Sandplatz innen
+    g.beginPath();
+    g.ellipse(0, r * 0.08, r * 0.36, r * 0.17, 0, 0, Math.PI * 2);
+    g.fillStyle = '#f2cf7a';
+    g.fill();
+    KO(g, r * 0.03, '#8a4a10');
+    // Fahne
+    g.beginPath();
+    g.moveTo(0, r * 0.05);
+    g.lineTo(0, -r * 0.62);
+    g.lineWidth = r * 0.04;
+    g.strokeStyle = '#3a1a00';
+    g.stroke();
+    g.beginPath();
+    g.moveTo(0, -r * 0.62);
+    g.quadraticCurveTo(r * 0.2, -r * 0.66, r * 0.36, -r * 0.54);
+    g.quadraticCurveTo(r * 0.2, -r * 0.46, 0, -r * 0.4);
+    g.closePath();
+    g.fillStyle = '#d01818';
+    g.fill();
+    KO(g, r * 0.03);
+    // Schriftzug
+    g.font = '400 ' + Math.round(r * 0.26) + 'px "Lilita One", sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineWidth = r * 0.08;
+    g.strokeStyle = '#5a1a00';
+    g.lineJoin = 'round';
+    g.strokeText('PLAZA', 0, r * 0.72);
+    g.fillStyle = '#fff3b0';
+    g.fillText('PLAZA', 0, r * 0.72);
+    g.restore();
+  }
+  function maleMontera(g, r) {
+    g.save();
+    plakette(g, r, '#2a5a8a', '#0a1a3a');
+    // Hut: zwei Wölbungen (Montera)
+    g.beginPath();
+    g.moveTo(-r * 0.72, r * 0.25);
+    g.quadraticCurveTo(-r * 0.75, -r * 0.35, -r * 0.3, -r * 0.42);
+    g.quadraticCurveTo(-r * 0.08, -r * 0.45, 0, -r * 0.25);
+    g.quadraticCurveTo(r * 0.08, -r * 0.45, r * 0.3, -r * 0.42);
+    g.quadraticCurveTo(r * 0.75, -r * 0.35, r * 0.72, r * 0.25);
+    g.quadraticCurveTo(0, r * 0.45, -r * 0.72, r * 0.25);
+    g.closePath();
+    g.fillStyle = RA(g, 0, -r * 0.2, r * 0.8, [[0, '#4a4a52'], [1, '#0a0a0e']]);
+    g.fill();
+    KO(g, r * 0.06);
+    // Goldstickerei
+    g.strokeStyle = '#ffd24a';
+    g.lineWidth = r * 0.035;
+    g.beginPath();
+    g.moveTo(-r * 0.66, r * 0.18);
+    g.quadraticCurveTo(0, r * 0.36, r * 0.66, r * 0.18);
+    g.stroke();
+    [-1, 1].forEach(function (s) {
+      g.beginPath();
+      g.arc(s * r * 0.36, -r * 0.12, r * 0.12, 0, Math.PI * 2);
+      g.stroke();
+      g.beginPath();
+      g.arc(s * r * 0.36, -r * 0.12, r * 0.04, 0, Math.PI * 2);
+      g.fillStyle = '#ffd24a';
+      g.fill();
+    });
+    // Seitenbommel
+    [-1, 1].forEach(function (s) {
+      g.beginPath();
+      g.arc(s * r * 0.74, r * 0.2, r * 0.1, 0, Math.PI * 2);
+      g.fillStyle = RA(g, s * r * 0.74, r * 0.2, r * 0.12, [[0, '#5a5a62'], [1, '#0a0a0e']]);
+      g.fill();
+      KO(g, r * 0.035);
+    });
+    SlotMal.glanz(g, -r * 0.35, -r * 0.3, r * 0.14, r * 0.05, 0.35);
+    g.restore();
+  }
+  function maleGitarre(g, r) {
+    g.save();
+    plakette(g, r, '#f0dca0', '#a87a32', '#7a3a10');
+    g.rotate(-0.6);
+    // Hals
+    SlotMal.rund(g, -r * 0.07, -r * 0.95, r * 0.14, r * 0.8, r * 0.03);
+    g.fillStyle = '#4a2410';
+    g.fill();
+    KO(g, r * 0.035);
+    SlotMal.rund(g, -r * 0.1, -r * 1.02, r * 0.2, r * 0.2, r * 0.04);
+    g.fillStyle = '#2a1408';
+    g.fill();
+    // Korpus (Acht)
+    g.beginPath();
+    g.ellipse(0, -r * 0.02, r * 0.3, r * 0.27, 0, 0, Math.PI * 2);
+    g.ellipse(0, r * 0.4, r * 0.4, r * 0.36, 0, 0, Math.PI * 2);
+    g.fillStyle = V(g, -r * 0.4, 0, r * 0.4, 0, [[0, '#a8501a'], [0.5, '#e89a4a'], [1, '#a8501a']]);
+    g.fill();
+    g.beginPath();
+    g.ellipse(0, -r * 0.02, r * 0.3, r * 0.27, 0, 0, Math.PI * 2);
+    KO(g, r * 0.05);
+    g.beginPath();
+    g.ellipse(0, r * 0.4, r * 0.4, r * 0.36, 0, 0, Math.PI * 2);
+    KO(g, r * 0.05);
+    g.beginPath();
+    g.ellipse(0, r * 0.16, r * 0.29, r * 0.12, 0, 0, Math.PI * 2);
+    g.fillStyle = V(g, -r * 0.3, 0, r * 0.3, 0, [[0, '#a8501a'], [0.5, '#e89a4a'], [1, '#a8501a']]);
+    g.fill();
+    // Schallloch mit Rosette
+    g.beginPath();
+    g.arc(0, r * 0.18, r * 0.12, 0, Math.PI * 2);
+    g.fillStyle = '#1a0a04';
+    g.fill();
+    g.lineWidth = r * 0.03;
+    g.strokeStyle = '#ffd24a';
+    g.stroke();
+    // Steg und Saiten
+    g.fillStyle = '#2a1408';
+    g.fillRect(-r * 0.14, r * 0.5, r * 0.28, r * 0.06);
+    g.strokeStyle = 'rgba(255,250,230,0.85)';
+    g.lineWidth = r * 0.012;
+    for (let i = -2; i <= 2; i++) {
+      g.beginPath();
+      g.moveTo(i * r * 0.022, -r * 0.92);
+      g.lineTo(i * r * 0.04, r * 0.52);
+      g.stroke();
+    }
+    SlotMal.glanz(g, -r * 0.18, r * 0.3, r * 0.06, r * 0.14, 0.3);
+    g.restore();
+  }
+  function maleFaecher(g, r) {
+    g.save();
+    plakette(g, r, '#ffe6ef', '#c03a6a', '#7a0a2a');
+    const n = 11, a0 = -Math.PI * 0.95, a1 = -Math.PI * 0.05;
+    // Fächerblatt
+    g.beginPath();
+    g.moveTo(0, r * 0.48);
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (a1 - a0) * i / n;
+      const am = a + (a1 - a0) / n / 2;
+      g.lineTo(Math.cos(a) * r * 0.86, r * 0.48 + Math.sin(a) * r * 0.86);
+      if (i < n) {
+        g.quadraticCurveTo(Math.cos(am) * r * 0.96, r * 0.48 + Math.sin(am) * r * 0.96, Math.cos(a + (a1 - a0) / n) * r * 0.86, r * 0.48 + Math.sin(a + (a1 - a0) / n) * r * 0.86);
+      }
+    }
+    g.closePath();
+    g.fillStyle = RA(g, 0, r * 0.3, r, [[0, '#ff5a3a'], [0.7, '#d0101a'], [1, '#7a0010']]);
+    g.fill();
+    KO(g, r * 0.05);
+    // Stäbe und Spitzenmuster
+    g.strokeStyle = 'rgba(40,0,0,0.6)';
+    g.lineWidth = r * 0.02;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (a1 - a0) * i / n;
+      g.beginPath();
+      g.moveTo(0, r * 0.48);
+      g.lineTo(Math.cos(a) * r * 0.86, r * 0.48 + Math.sin(a) * r * 0.86);
+      g.stroke();
+    }
+    g.fillStyle = 'rgba(255,240,220,0.85)';
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (a1 - a0) * (i + 0.5) / n;
+      g.beginPath();
+      g.arc(Math.cos(a) * r * 0.66, r * 0.48 + Math.sin(a) * r * 0.66, r * 0.045, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.arc(Math.cos(a) * r * 0.44, r * 0.48 + Math.sin(a) * r * 0.44, r * 0.025, 0, Math.PI * 2);
+      g.fill();
+    }
+    // Griff
+    g.beginPath();
+    g.arc(0, r * 0.48, r * 0.1, 0, Math.PI * 2);
+    g.fillStyle = '#ffd24a';
+    g.fill();
+    KO(g, r * 0.035);
+    g.restore();
+  }
+  function maleRose(g, r) {
+    g.save();
+    plakette(g, r, '#e8f5d8', '#4a7a2a', '#1a3a0a');
+    // Stiel und Blätter
+    g.beginPath();
+    g.moveTo(0, r * 0.1);
+    g.quadraticCurveTo(r * 0.12, r * 0.5, -r * 0.05, r * 0.85);
+    g.lineWidth = r * 0.07;
+    g.strokeStyle = '#2a6a1a';
+    g.stroke();
+    [[-1, 0.5], [1, 0.62]].forEach(function (b) {
+      g.beginPath();
+      g.ellipse(b[0] * r * 0.2, r * b[1], r * 0.18, r * 0.08, b[0] * 0.5, 0, Math.PI * 2);
+      g.fillStyle = '#3a8a2a';
+      g.fill();
+      KO(g, r * 0.03, '#123a0a');
+    });
+    // Blüte: Blütenblätter in Schichten
+    const schicht = [[0.5, 6, '#7a0010'], [0.38, 5, '#c0101e'], [0.26, 5, '#e8283a'], [0.14, 4, '#ff5a6a']];
+    schicht.forEach(function (s, k) {
+      for (let i = 0; i < s[1]; i++) {
+        const a = i * Math.PI * 2 / s[1] + k * 0.5;
+        g.beginPath();
+        g.ellipse(Math.cos(a) * r * s[0] * 0.45, -r * 0.18 + Math.sin(a) * r * s[0] * 0.4, r * s[0] * 0.6, r * s[0] * 0.45, a, 0, Math.PI * 2);
+        g.fillStyle = s[2];
+        g.fill();
+        KO(g, r * 0.025, 'rgba(60,0,0,0.6)');
+      }
+    });
+    g.beginPath();
+    g.arc(0, -r * 0.18, r * 0.07, 0, Math.PI * 2);
+    g.fillStyle = '#5a0008';
+    g.fill();
+    SlotMal.glanz(g, -r * 0.18, -r * 0.4, r * 0.1, r * 0.05, 0.4);
+    g.restore();
+  }
+  /** Kartenwert auf einer Azulejo-Fliese (blau-weiß, Ornament in den Ecken). */
+  function maleFliese(g, t, r, farbe, dunkel) {
+    g.save();
+    SlotMal.rund(g, -r * 0.82, -r * 0.82, r * 1.64, r * 1.64, r * 0.14);
+    g.fillStyle = V(g, 0, -r * 0.8, 0, r * 0.8, [[0, '#ffffff'], [1, '#e4ecf6']]);
+    g.fill();
+    KO(g, r * 0.06, '#123a8a');
+    SlotMal.rund(g, -r * 0.68, -r * 0.68, r * 1.36, r * 1.36, r * 0.08);
+    g.strokeStyle = '#2a5ac8';
+    g.lineWidth = r * 0.04;
+    g.stroke();
+    // Ecken-Ornamente (Viertelblüten)
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (e) {
+      const cx = e[0] * r * 0.68, cy = e[1] * r * 0.68;
+      for (let i = 0; i < 3; i++) {
+        const a = Math.atan2(-e[1], -e[0]) + (i - 1) * 0.55;
+        g.beginPath();
+        g.ellipse(cx + Math.cos(a) * r * 0.13, cy + Math.sin(a) * r * 0.13, r * 0.1, r * 0.045, a, 0, Math.PI * 2);
+        g.fillStyle = i === 1 ? '#f0a020' : '#2a5ac8';
+        g.fill();
+      }
+    });
+    g.font = '400 ' + Math.round(r * 1.15) + 'px "Lilita One", "Arial Black", sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineJoin = 'round';
+    g.lineWidth = r * 0.14;
+    g.strokeStyle = dunkel;
+    g.strokeText(t, 0, r * 0.08);
+    g.fillStyle = V(g, 0, -r * 0.5, 0, r * 0.6, [[0, '#ffffff'], [0.35, farbe], [1, dunkel]]);
+    g.fillText(t, 0, r * 0.08);
+    g.restore();
+  }
+  function maler(g, s, r) {
+    switch (s) {
+      case 0: maleStier(g, r); break;
+      case 1: malePlaza(g, r); break;
+      case 2: maleMontera(g, r); break;
+      case 3: maleGitarre(g, r); break;
+      case 4: maleFaecher(g, r); break;
+      case 5: maleRose(g, r); break;
+      case 6: maleFliese(g, 'A', r, '#ff3a3a', '#6a0000'); break;
+      case 7: maleFliese(g, 'K', r, '#3a7aff', '#0a1a6a'); break;
+      case 8: maleFliese(g, 'D', r, '#f0a020', '#6a3a00'); break;
+      default: maleFliese(g, 'B', r, '#2ab060', '#064020');
+    }
+  }
+  const speicher = new SymbolSpeicher(maler);
+
+  // ---------------------------------------------------------------- Ablauf
+  function cent(x) {
+    return Math.floor(x * T.einsatzRunde * Waehrung.faktor(SPIEL) + 1e-6);
+  }
+  function merken() {
+    let x = T.offen;
+    if (T.frei) {
+      x += T.frei.gewinn;
+    }
+    Offen.setzen(SPIEL, x, 'gewinn');
+  }
+  function offenNehmen() {
+    if (T.offen > 0) {
+      Kasse.gutschrift(SPIEL, T.offen);
+      T.offen = 0;
+      merken();
+      Kasse.speichern();
+    }
+    T.leiste.risikoAn(false);
+  }
+  const FARBEN = ['#ff4a3a', '#ffd34d', '#7fd0ff', '#ffb070', '#ff8ac0', '#ff6a7a', '#ffe08a', '#9fc8ff', '#ffcf6a', '#8af0a8'];
+  function gewinnListe(erg, mitText) {
+    const liste = erg.linien.map(function (l) {
+      const li = TL.LINIEN[l.linie];
+      const zellen = [];
+      for (let k = 0; k < l.n; k++) {
+        zellen.push([k, li[k]]);
+      }
+      return { feld: 0, zellen: zellen, linie: li.map(function (r, w) {
+        return [w, r];
+      }), farbe: FARBEN[l.sym], text: mitText === false ? '' : 'Linie ' + (l.linie + 1) + ': ' + euro(cent(l.x)) };
+    });
+    if (erg.scatterX > 0) {
+      liste.push({ feld: 0, zellen: erg.scatter, farbe: '#ffcf3a', text: erg.scatter.length + ' × Plaza: ' + euro(cent(erg.scatterX)) });
+    }
+    return liste;
+  }
+  function warteMs(ms) {
+    return new Promise(function (ok) {
+      setTimeout(ok, T.schnell ? Math.min(ms, 180) : ms);
+    });
+  }
+  function banner(text, unter, klangName) {
+    return new Promise(function (ok) {
+      const ov = qs(T.el, '.sl-overlay');
+      ov.innerHTML = '<div class="pt-banner"><span>' + text + '</span>' + (unter ? '<small>' + unter + '</small>' : '') + '</div>';
+      klang.spiele(klangName || 'TORO_FANFARE');
+      setTimeout(function () {
+        ov.innerHTML = '';
+        ok();
+      }, 1800);
+    });
+  }
+  /** Stier-Walzen hervorheben (Rahmen über die ganze Walze, gezeichnet in Reihe 0). */
+  function laeuferZeigen(walzen) {
+    const f = T.buehne.felder[0];
+    f.extras = [0, 1, 2, 3, 4].map(function (w) {
+      return [walzen.indexOf(w) >= 0 ? 'lauf' : 0, 0, 0];
+    });
+    T.buehne.dirty = true;
+  }
+  async function start() {
+    if (T.frei) {
+      T.schnell = true;
+      T.buehne.schnell();
+      return;
+    }
+    if (T.laeuft) {
+      T.buehne.schnell();
+      return;
+    }
+    offenNehmen();
+    const e = T.leiste.einsatz();
+    if (e > Konto.kredit) {
+      Hinweis.zeige('Zu wenig Guthaben – oben „Aufladen“ antippen oder Einsatz senken.', 'schlecht');
+      klang.spiele('FEHLER');
+      T.leiste.autoAus();
+      return;
+    }
+    if (!Kasse.abbuchen(SPIEL, e)) {
+      T.leiste.autoAus();
+      return;
+    }
+    Kasse.speichern();
+    T.einsatzRunde = e;
+    T.laeuft = true;
+    T.schnell = false;
+    T.leiste.gewinn(0);
+    T.leiste.sperren(true);
+    T.leiste.startText('Stopp');
+    const feld = TL.drehen(zufall, false);
+    const erg = TL.auswerten(feld);
+    klang.spiele('WALZE_LAUF', { gain: 0.45 });
+    T.buehne.zeigeGewinne([]);
+    laeuferZeigen([]);
+    await T.buehne.drehen(0, feld, { dauer: 0.75, verz: 0.18 });
+    T.laeuft = false;
+    const x = Math.min(erg.x, TL.MAX);
+    if (x > 0) {
+      T.buehne.zeigeGewinne(gewinnListe(erg));
+      klang.spiele(x >= 10 ? 'GEWINN_GROSS' : (x >= 2 ? 'TORO_GEWINN' : 'GEWINN_KLEIN'));
+      if (x >= 10) {
+        klang.spiele('TORO_OLE', { gain: 0.8 });
+      }
+      await GrossGewinn.zeige(qs(T.el, '.sl'), cent(x), T.einsatzRunde);
+    }
+    T.offen += cent(x);
+    merken();
+    if (erg.frei > 0) {
+      await freispiele(erg.frei, x);
+      return;
+    }
+    T.leiste.startText('Start');
+    T.leiste.sperren(false);
+    if (x > 0) {
+      T.leiste.gewinn(T.offen);
+      T.leiste.risikoAn(!T.leiste.auto());
+    }
+    if (T.leiste.auto()) {
+      T.autoUhr = x > 0 ? 1.2 : 0.4;
+    }
+  }
+  function freiInfo() {
+    const p = T.frei;
+    qs(T.el, '.pt-info').innerHTML = p ? 'STIERLAUF <b>' + p.nr + ' / ' + p.gesamt + '</b> · Gewinn <b>' + euro(p.gewinn) + '</b>' : '';
+  }
+  async function freispiele(anzahl, startX) {
+    T.frei = { rest: anzahl, gesamt: anzahl, nr: 0, gewinn: 0, laeufer: [], x: 0, startX: startX };
+    T.leiste.risikoAn(false);
+    T.leiste.sperren(true);
+    T.leiste.startText('Schnell');
+    qs(T.el, '.pt-buehne').classList.add('frei');
+    await warteMs(500);
+    await banner(anzahl + ' FREISPIELE', 'Stierlauf: Jeder Stier füllt seine Walze und läuft nach links', 'TORO_FANFARE');
+    klang.spiele('TORO_OLE', { gain: 0.7 });
+    freiInfo();
+    const p = T.frei;
+    while (p.rest > 0 && p.startX + p.x < TL.MAX) {
+      p.rest--;
+      p.nr++;
+      freiInfo();
+      T.buehne.zeigeGewinne([]);
+      // laufende Stiere eine Walze nach links
+      const alt = p.laeufer.slice();
+      const fs = TL.freispiel(zufall, p.laeufer);
+      if (alt.length) {
+        const f = T.buehne.felder[0];
+        for (let w = 0; w < 5; w++) {
+          if (fs.gehalten.indexOf(w) >= 0) {
+            f.raster[w] = [TL.WILD, TL.WILD, TL.WILD];
+          } else if (alt.indexOf(w) >= 0) {
+            f.raster[w] = fs.roh[w].slice();
+          }
+        }
+        laeuferZeigen(fs.gehalten);
+        klang.spiele('TORO_LAUF');
+        await warteMs(420);
+      }
+      // übrige Felder drehen
+      const zellen = [];
+      for (let w = 0; w < 5; w++) {
+        if (fs.gehalten.indexOf(w) < 0) {
+          for (let r = 0; r < 3; r++) {
+            zellen.push([w, r]);
+          }
+        }
+      }
+      klang.spiele('WALZE_LAUF', { gain: 0.4 });
+      if (zellen.length) {
+        await T.buehne.drehen(0, fs.roh, { zellen: zellen, dauer: 0.6, zellenVerz: 0.035 });
+      }
+      // neue Stiere füllen ihre Walze
+      if (fs.neu.length) {
+        await warteMs(250);
+        const f = T.buehne.felder[0];
+        fs.neu.forEach(function (w) {
+          f.raster[w] = [TL.WILD, TL.WILD, TL.WILD];
+        });
+        laeuferZeigen(p.laeufer);
+        qs(T.el, '.pt-buehne').classList.add('stier');
+        klang.spiele('TORO_STIER');
+        klang.spiele('EXPANDIEREN', { gain: 0.6 });
+        await warteMs(650);
+        qs(T.el, '.pt-buehne').classList.remove('stier');
+      }
+      const x = Math.min(fs.erg.x, TL.MAX - p.startX - p.x);
+      p.x += x;
+      const c = cent(x);
+      p.gewinn += c;
+      merken();
+      freiInfo();
+      if (c > 0) {
+        T.buehne.zeigeGewinne(gewinnListe(fs.erg, false));
+        klang.spiele(x >= 10 ? 'GEWINN_GROSS' : 'TORO_GEWINN');
+      }
+      if (fs.erg.frei > 0) {
+        p.rest += fs.erg.frei;
+        p.gesamt += fs.erg.frei;
+        await warteMs(600);
+        await banner('+' + fs.erg.frei + ' FREISPIELE', '', 'TORO_FANFARE');
+        freiInfo();
+      }
+      await warteMs(c > 0 ? 1300 : 550);
+    }
+    const summe = p.gewinn;
+    T.frei = null;
+    laeuferZeigen([]);
+    qs(T.el, '.pt-buehne').classList.remove('frei');
+    qs(T.el, '.pt-info').textContent = '';
+    klang.spiele('TORO_OLE');
+    await GrossGewinn.zeige(qs(T.el, '.sl'), summe, T.einsatzRunde);
+    Hinweis.zeige('Stierlauf beendet: ' + euro(summe), summe > 0 ? 'gut' : '', 3000);
+    T.offen += summe;
+    merken();
+    T.schnell = false;
+    T.leiste.sperren(false);
+    T.leiste.startText('Start');
+    T.leiste.gewinn(T.offen);
+    T.leiste.risikoAn(T.offen > 0 && !T.leiste.auto());
+    if (T.leiste.auto()) {
+      T.autoUhr = 1.5;
+    }
+  }
+  async function risiko() {
+    if (T.laeuft || T.frei || T.offen <= 0) {
+      return;
+    }
+    T.leiste.risikoAn(false);
+    const b = T.offen;
+    T.offen = 0;
+    merken();
+    const ende = await KartenRisiko.starten(b, Math.max(b, T.einsatzRunde * 250), 'Risiko – Plaza Toro', { modus: 'leiter', stil: 'pt-risiko' });
+    T.offen = ende;
+    merken();
+    T.leiste.gewinn(T.offen);
+    if (ende > 0) {
+      offenNehmen();
+    }
+  }
+
+  const html = '<div class="sl pt"><div class="pt-plan"></div><div class="pt-info"></div><div class="sl-haupt"><div class="sl-buehne pt-buehne"><canvas class="sl-cv"></canvas></div></div><div class="sl-overlay"></div>'
+    + '<div class="sl-leiste"></div></div>';
+  /** Gewinnplan-Leiste über den Walzen: 5 gleiche beim aktuellen Einsatz. */
+  function planZeigen() {
+    const box = qs(T.el, '.pt-plan');
+    if (!box || !T.leiste) {
+      return;
+    }
+    const e = T.leiste.einsatz(), f = Waehrung.faktor(SPIEL);
+    box.innerHTML = [0, 2, 3, 5, 6].map(function (sym) {
+      return '<div><img src="' + speicher.url(sym, 26) + '" alt=""><b>' + euroKurz(Math.floor(TL.PLAN[sym][3] / TL.LE * e * f + 1e-6)) + '</b></div>';
+    }).join('');
+  }
+  const regeln = function () {
+    const H = SlotHilfe, sp = speicher;
+    const e = T.leiste ? T.leiste.einsatz() : 100, f = Waehrung.faktor(SPIEL);
+    const geld = function (x) {
+      return x > 0 ? euro(Math.floor(x * e * f + 1e-6)) : '–';
+    };
+    const zeilen = [0, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) {
+      return { sym: i, name: TL.NAMEN[i], werte: TL.PLAN[i].map(function (v) {
+        return geld(v / TL.LE);
+      }) };
+    });
+    const linienBild = TL.LINIEN.map(function (l, i) {
+      let h = '<span class="sh-mini" title="Linie ' + (i + 1) + '" style="grid-template-columns:repeat(5,9px);padding:3px">';
+      for (let r = 0; r < 3; r++) {
+        for (let w = 0; w < 5; w++) {
+          h += '<i style="width:9px;height:9px;' + (l[w] === r ? 'background:#ff4a3a' : '') + '"></i>';
+        }
+      }
+      return h + '</span>';
+    }).join(' ');
+    return H.reiter([
+      { titel: "So geht's", html: H.schritte([
+        '5 Walzen, 3 Reihen, <b>10 Gewinnlinien</b>. Gewinne zählen <b>von links</b>. Einsatz wählen und <b>Start</b> drücken.',
+        'Der <b>Stier</b> ist Wild: Er ersetzt alle Symbole außer der Plaza und zahlt selbst schon ab 2 Stück.',
+        '<b>3 Plazas</b> irgendwo starten <b>10 Freispiele „Stierlauf“</b>.',
+        'Jeden Gewinn kannst du im <b>Risiko</b> verdoppeln: <b>Risikoleiter</b> mit Lauflicht oder Karte Rot/Schwarz.'
+      ]) },
+      { titel: 'Gewinnplan', html: '<p>Gewinne je Linie bei <b>' + euro(e) + '</b> Einsatz:</p>' + H.plan(sp, ['2 gleiche', '3 gleiche', '4 gleiche', '5 gleiche'], zeilen)
+        + '<p>Plaza irgendwo: ' + H.bild(sp, 1, 28) + ' 3 × = <b>' + geld(TL.SCATTER_PLAN[0]) + '</b>, 4 × = <b>' + geld(TL.SCATTER_PLAN[1]) + '</b>, 5 × = <b>' + geld(TL.SCATTER_PLAN[2]) + '</b></p>' },
+      { titel: 'Stierlauf', html: '<div class="sh-bilder">' + H.bild(sp, 0, 60) + H.bild(sp, 1, 60) + '</div>' + H.schritte([
+        '<b>3, 4 oder 5 Plazas</b> geben <b>10 Freispiele</b>. In den Freispielen bringen 3 Plazas <b>10 weitere</b>.',
+        'Jeder <b>Stier</b>, der in den Freispielen landet, <b>füllt seine ganze Walze</b>.',
+        'Mit jedem weiteren Freispiel <b>läuft der Stier eine Walze nach links</b> und bleibt dort stehen, bis er das Feld verlässt.',
+        'Mehrere Stiere können gleichzeitig laufen – so entstehen große Gewinne auf allen Linien.'
+      ]) },
+      { titel: 'Linien', html: '<div class="sh-bilder">' + linienBild + '</div>' },
+      { titel: 'Quote', html: '<p>Auszahlungsquote etwa <b>96 %</b> (per Simulation über 6 Mio. Runden ermittelt). Freispiele kommen im Schnitt etwa alle 190 Runden. Höchstgewinn ' + tausender(TL.MAX) + ' × Einsatz. Das Risiko ist immer 50 : 50 und ändert die Quote nicht.</p>'
+        + '<p><b>Chance auf einen Stier</b> (exakt berechnet):</p><ul>'
+        + '<li>je Feld im Grundspiel: <b>3,79 %</b> (etwa 1 zu 26)</li>'
+        + '<li>mindestens ein Stier auf einer Walze: <b>10,95 %</b></li>'
+        + '<li>mindestens ein Stier pro Drehung: <b>44,0 %</b></li>'
+        + '<li>in den Freispielen ein neuer Stier pro Walze: <b>4,79 %</b>, pro Freispiel mindestens einer: <b>21,8 %</b></li>'
+        + '<li>5 Stiere auf einer bestimmten Linie: etwa <b>1 zu 12,8 Mio.</b></li></ul>' }
+    ]);
+  };
+  function init(el) {
+    T.el = el;
+    T.buehne = new WalzenBuehne(qs(el, '.sl-cv'), {
+      speicher: speicher,
+      zufallSym: function (fi, w) {
+        return TL.wahl(zufall, T.frei ? TL.K.FREI[w] : TL.K.BASIS[w]);
+      },
+      stopp: function (l) {
+        const ziel = T.buehne.felder[0].zielRaster;
+        const sp = ziel ? ziel[l.w] : [];
+        if (l.zelle) {
+          const s = ziel ? ziel[l.w][l.r0] : -1;
+          if (s === TL.WILD) {
+            klang.spiele('TORO_STIER', { gain: 0.6 });
+          } else if (s === TL.SCATTER) {
+            klang.spiele('TORO_PLAZA');
+          } else if (l.r0 === 2) {
+            klang.spiele('WALZE_STOPP', { gain: 0.3, rate: 0.95 + l.w * 0.04 });
+          }
+          return;
+        }
+        if (sp.indexOf(TL.SCATTER) >= 0) {
+          klang.spiele('TORO_PLAZA');
+        } else if (sp.indexOf(TL.WILD) >= 0) {
+          klang.spiele('TORO_KASTAGNETTEN', { gain: 0.7 });
+        } else {
+          klang.spiele('WALZE_STOPP', { gain: 0.35, rate: 0.95 + l.w * 0.04 });
+        }
+      },
+      extra: function (g, f, w, r, x, y, z, art) {
+        if (art !== 'lauf') {
+          return;
+        }
+        const t = T.buehne.zeit;
+        const puls = 0.6 + 0.4 * Math.sin(t * 6);
+        g.save();
+        g.strokeStyle = '#ff3a1a';
+        g.shadowColor = '#ff7a1a';
+        g.shadowBlur = z * 0.3 * puls;
+        g.lineWidth = Math.max(3, z * 0.06);
+        if (g.roundRect) {
+          g.beginPath();
+          g.roundRect(x + z * 0.04, y + z * 0.04, z * 0.92, z * 3 - z * 0.08, z * 0.12);
+          g.stroke();
+        } else {
+          g.strokeRect(x + z * 0.04, y + z * 0.04, z * 0.92, z * 3 - z * 0.08);
+        }
+        g.restore();
+      },
+      animiert: true,
+      hintergrund: function (g, f, x, y, w, h) {
+        const z = f.rect.z;
+        g.fillStyle = V(g, 0, y, 0, y + h, [[0, 'rgba(60,10,6,0.85)'], [1, 'rgba(25,4,2,0.9)']]);
+        g.fillRect(x, y, w, h);
+        for (let i = 0; i < f.walzen; i++) {
+          g.fillStyle = i % 2 ? 'rgba(255,220,150,0.045)' : 'rgba(0,0,0,0.12)';
+          g.fillRect(x + i * z, y, z, h);
+        }
+        g.strokeStyle = 'rgba(232,184,74,0.85)';
+        g.lineWidth = 2;
+        g.strokeRect(x + 1, y + 1, w - 2, h - 2);
+      }
+    });
+    T.buehne.setzeFelder([{ walzen: 5, reihen: 3, raster: TL.drehen(zufall, false), extras: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]] }]);
+    T.leiste = SlotLeiste({
+      el: el, spiel: SPIEL, start: start, risiko: risiko,
+      auto: function (an) {
+        if (an && !T.laeuft && !T.frei) {
+          start();
+        }
+      },
+      einsatzWechsel: function () {
+        setTimeout(planZeigen, 0);
+        return true;
+      }
+    });
+    planZeigen();
+  }
+  function vorschau(g, p, zeit) {
+    g.fillStyle = radial(g, p.x + p.w / 2, p.y + p.h * 0.35, Math.max(p.w, p.h) * 0.8, [[0, C(220, 60, 30)], [1, C(50, 8, 4)]]);
+    g.fillRect(p.x, p.y, p.w, p.h);
+    // Arena-Ränge
+    g.fillStyle = 'rgba(255,210,120,0.18)';
+    g.beginPath();
+    g.ellipse(p.x + p.w / 2, p.y + p.h * 0.98, p.w * 0.6, p.h * 0.45, 0, Math.PI, 0);
+    g.fill();
+    const s = Math.min(p.h * 0.5, p.w * 0.19);
+    const syms = [5, 2, 0, 3, 4];
+    for (let i = 0; i < 5; i++) {
+      const sk = !Stil.sparmodus && i === Math.floor(zeit * 1.5) % 5 ? 1.12 : 1;
+      const x = p.x + p.w / 2 + (i - 2) * s * 1.02, y = p.y + p.h / 2;
+      g.drawImage(speicher.bild(syms[i], Math.round(s * 1.4)), x - s * sk / 2, y - s * sk / 2, s * sk, s * sk);
+    }
+  }
+  const sz = domSzene({
+    name: SPIEL, titel: 'PLAZA TORO', klasse: 'slot', html: html, regeln: regeln, init: init, hilfeStart: true,
+    betreten: function () {
+      T.buehne.layout();
+      planZeigen();
+      if (!T.begruesst) {
+        T.begruesst = true;
+        klang.spiele('TORO_GITARRE', { gain: 0.8 });
+      }
+    },
+    verlassen: function () {
+      T.leiste.autoAus();
+      offenNehmen();
+    },
+    darfVerlassen: function () {
+      return !T.laeuft && !T.frei;
+    },
+    layout: function () {
+      if (T.buehne) {
+        T.buehne.layout();
+      }
+    },
+    update: function (dt) {
+      T.buehne.update(dt);
+      T.buehne.zeichne();
+      if (T.autoUhr > 0) {
+        T.autoUhr -= dt;
+        if (T.autoUhr <= 0 && T.leiste.auto() && !T.laeuft && !T.frei) {
+          start();
+        }
+      }
+    },
+    ruhig: function () {
+      return !T.laeuft && !T.frei && !T.buehne.gewinne.length && !T.leiste.auto();
+    },
+    taste: function (e) {
+      if (e.code === 'Space' && !e.repeat) {
+        start();
+      }
+    }
+  });
+  sz.vorschau = vorschau;
+  sz.quoteText = function () {
+    return 'QUOTE 96 %';
+  };
+  sz.test = { T: T, start: start, freispiele: freispiele };
+  NEUE_SZENEN.SzenePlazatoro = sz;
+  return sz;
+})();
 // ---- main.js
 // ====================================================================================
 // main.js – Spielhalle: Szenenwechsel (Spielauswahl, Turmspitze, Roulette, Black Jack, Sonnenbuch),
@@ -46707,7 +47934,7 @@ function starte() {
   SZENEN.goldroulette = SzeneGoldroulette;
   SZENEN.schatzstollen = SzeneStollen;
   [['poker', 'SzenePoker'], ['zaubermoench', 'SzeneZaubermoench'], ['niljuwelen', 'SzeneNiljuwelen'], ['sonnenernte', 'SzeneSonnenernte'],
-    ['bonbonregen', 'SzeneBonbonregen'], ['angelglueck', 'SzeneAngelglueck'], ['sportwetten', 'SzeneSportwetten']].forEach(function (x) {
+    ['bonbonregen', 'SzeneBonbonregen'], ['angelglueck', 'SzeneAngelglueck'], ['sportwetten', 'SzeneSportwetten'], ['plazatoro', 'SzenePlazatoro']].forEach(function (x) {
     const s = NEUE_SZENEN[x[1]];
     if (s) {
       SZENEN[x[0]] = s;
