@@ -46494,20 +46494,20 @@ const ToroLogik = (function () {
     [0, 0, 1, 2, 2], [2, 2, 1, 0, 0], [1, 2, 1, 0, 1]];
   const MAX = 5000;
   // Symbolgewichte je Walze (Grundspiel und Freispiele); per Simulation (6 Mio. Runden) auf ~96 % kalibriert,
-  // Freispiele etwa alle 190 Runden, im Schnitt ~40 × Einsatz
+  // Freispiele etwa alle 340 Runden, im Schnitt ~46 × Einsatz (wie die Community-Daten des Genre-Vorbilds: 1/340, Ø 48 ×)
   const BASIS = [
-    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [1.51, 1.15, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
+    [1.725, 0.935, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.725, 0.935, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.725, 0.935, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.725, 0.935, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [1.725, 0.935, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
   ];
   const FREI = [
-    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
-    [0.63, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
+    [0.66, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.66, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.66, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.66, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5],
+    [0.66, 1.0, 2.2, 3, 3, 4, 6, 6, 6.5, 6.5]
   ];
   const K = { BASIS: BASIS, FREI: FREI };
 
@@ -47346,13 +47346,18 @@ const SzenePlazatoro = (function () {
         'Mehrere Stiere können gleichzeitig laufen – so entstehen große Gewinne auf allen Linien.'
       ]) },
       { titel: 'Linien', html: '<div class="sh-bilder">' + linienBild + '</div>' },
-      { titel: 'Quote', html: '<p>Auszahlungsquote etwa <b>96 %</b> (per Simulation über 6 Mio. Runden ermittelt). Freispiele kommen im Schnitt etwa alle 190 Runden. Höchstgewinn ' + tausender(TL.MAX) + ' × Einsatz. Das Risiko ist immer 50 : 50 und ändert die Quote nicht.</p>'
+      { titel: 'Quote', html: '<p>Auszahlungsquote etwa <b>96 %</b> (per Simulation über 6 Mio. Runden ermittelt). Freispiele kommen im Schnitt etwa alle 340 Runden und bringen im Schnitt rund 46 × Einsatz. Höchstgewinn ' + tausender(TL.MAX) + ' × Einsatz. Das Risiko ist immer 50 : 50 und ändert die Quote nicht.</p>'
         + '<p><b>Chance auf einen Stier</b> (exakt berechnet):</p><ul>'
-        + '<li>je Feld im Grundspiel: <b>3,79 %</b> (etwa 1 zu 26)</li>'
-        + '<li>mindestens ein Stier auf einer Walze: <b>10,95 %</b></li>'
-        + '<li>mindestens ein Stier pro Drehung: <b>44,0 %</b></li>'
-        + '<li>in den Freispielen ein neuer Stier pro Walze: <b>4,79 %</b>, pro Freispiel mindestens einer: <b>21,8 %</b></li>'
-        + '<li>5 Stiere auf einer bestimmten Linie: etwa <b>1 zu 12,8 Mio.</b></li></ul>' }
+        + '<li>je Feld im Grundspiel: <b>4,33 %</b> (etwa 1 zu 23)</li>'
+        + '<li>mindestens ein Stier auf einer Walze: <b>12,44 %</b></li>'
+        + '<li>mindestens ein Stier pro Drehung: <b>48,5 %</b></li>'
+        + '<li>in den Freispielen ein neuer Stier pro Walze: <b>5,01 %</b>, pro Freispiel mindestens einer: <b>22,7 %</b></li>'
+        + '<li>5 Stiere auf einer bestimmten Linie: etwa <b>1 zu 6,6 Mio.</b></li></ul>'
+        + '<p><b>Chance auf Plazas</b> (exakt berechnet):</p><ul>'
+        + '<li>Plaza auf einer Walze: <b>6,87 %</b></li>'
+        + '<li>3 oder mehr Plazas (Freispiele): <b>1 zu 342</b></li>'
+        + '<li>genau 4 Plazas: <b>1 zu 9.622</b>, alle 5: <b>1 zu 651.865</b></li>'
+        + '<li>weitere Freispiele im Stierlauf: etwa <b>1 zu 264</b> je Freispiel (weniger, wenn Stiere Walzen belegen)</li></ul>' }
     ]);
   };
   function init(el) {
